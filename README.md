@@ -51,7 +51,15 @@ The second command plays the real app and **erases that device's save**.
 
 Android: create `android/key.properties` (ignored by Git) with `storeFile`,
 `storePassword`, `keyAlias` and `keyPassword`, then run
-`flutter build appbundle`. Without that file the bundle is signed with debug
-keys, which the Play Store rejects.
+this command. Without that file the bundle is signed with debug keys, which the
+Play Store rejects.
+
+    flutter build appbundle --release --obfuscate \
+      --split-debug-info=release-symbols/1.0.0+1
+
+Raise `version` in `pubspec.yaml` for every upload, and name the symbols folder
+after it. Keep private backups of that folder, the keystore and
+`key.properties`: Git ignores all three. The symbols are the only way to read
+crash reports from an obfuscated build.
 
 iOS: choose your team in Xcode, then run `flutter build ipa`.

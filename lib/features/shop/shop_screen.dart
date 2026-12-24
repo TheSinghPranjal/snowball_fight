@@ -106,7 +106,7 @@ class _ItemCard extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
                         shadow: false,
                         border: 2,
-                        child: Text(item.isPermanent ? 'Owned' : 'x$owned', style: AppText.small),
+                        child: SketchText(item.isPermanent ? 'Owned' : 'x$owned', style: AppText.small),
                       ),
                     ),
                 ],
@@ -116,13 +116,13 @@ class _ItemCard extends ConsumerWidget {
           const SizedBox(height: 6),
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(
+            child: SketchText(
               item.packSize > 1 ? '${item.name} x${item.packSize}' : item.name,
               style: AppText.button.copyWith(fontSize: 16),
             ),
           ),
           const SizedBox(height: 2),
-          Text(
+          SketchText(
             unlocked ? item.description : 'Win "$unlockName" to unlock.',
             style: AppText.small,
             textAlign: TextAlign.center,
@@ -168,7 +168,7 @@ class _ItemCard extends ConsumerWidget {
         children: [
           GameIcon('items/${item.id}', size: 84),
           const SizedBox(height: 6),
-          Text(
+          SketchText(
             'It costs ${item.price} coins. You will have ${coins - item.price} left.',
             style: AppText.body,
             textAlign: TextAlign.center,

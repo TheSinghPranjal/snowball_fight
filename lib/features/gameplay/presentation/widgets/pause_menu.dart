@@ -33,7 +33,7 @@ class PauseMenu extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   spacing: 10,
                   children: [
-                    const Text('Snack break!', style: AppText.title),
+                    const SketchText('Snack break!', style: AppText.title),
                     SizedBox(
                       width: double.infinity,
                       child: SketchButton(label: 'Keep playing', icon: 'ui/play', fontSize: 22, color: Palette.mint, onPressed: onResume),

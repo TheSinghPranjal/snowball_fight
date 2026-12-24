@@ -193,12 +193,12 @@ class _PlayerCard extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style: AppText.button.copyWith(fontSize: 16)),
+                SketchText(name, style: AppText.button.copyWith(fontSize: 16)),
                 Row(
                   children: [
                     const GameIcon('ui/star', size: 16),
                     const SizedBox(width: 3),
-                    Text('$stars', style: AppText.small),
+                    SketchText('$stars', style: AppText.small),
                   ],
                 ),
               ],

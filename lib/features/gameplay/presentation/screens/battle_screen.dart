@@ -225,7 +225,7 @@ class _Loading extends StatelessWidget {
           FighterView(id: hero, anims: const [FighterAnim.walk], size: 140),
           SketchBox(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-            child: Text(level.name, style: AppText.title),
+            child: SketchText(level.name, style: AppText.title),
           ),
         ],
       ),
@@ -244,7 +244,7 @@ class _LoadProblem extends StatelessWidget {
       onTap: onBack,
       child: const SketchBox(
         padding: EdgeInsets.all(22),
-        child: Text('Oops, the snow melted! Tap to go back.', style: AppText.button),
+        child: SketchText('Oops, the snow melted! Tap to go back.', style: AppText.button),
       ),
     ),
   );

@@ -69,7 +69,7 @@ class LevelSelectScreen extends ConsumerWidget {
                   row(region.levels.skip(5)),
                   SketchBox(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-                    child: Text(region.description, style: AppText.body),
+                    child: SketchText(region.description, style: AppText.body),
                   ),
                 ],
               ),
@@ -132,11 +132,11 @@ class _LevelNode extends StatelessWidget {
               else if (level.isChampion)
                 GameIcon('ui/crown', size: size * 0.34)
               else
-                Text('${level.index}', style: AppText.title.copyWith(fontSize: size * 0.32)),
+                SketchText('${level.index}', style: AppText.title.copyWith(fontSize: size * 0.32)),
               SizedBox(
                 height: size * 0.28,
                 child: Center(
-                  child: Text(
+                  child: SketchText(
                     level.isChampion ? 'Champion' : level.name,
                     textAlign: TextAlign.center,
                     maxLines: 2,
@@ -148,7 +148,7 @@ class _LevelNode extends StatelessWidget {
               if (stars != null)
                 StarRow(stars: stars!, size: size * 0.2)
               else if (isCurrent)
-                Text('Play!', style: AppText.button.copyWith(fontSize: size * 0.15))
+                SketchText('Play!', style: AppText.button.copyWith(fontSize: size * 0.15))
               else
                 SizedBox(height: size * 0.12),
             ],

@@ -76,6 +76,8 @@ class _SnowballFightAppState extends ConsumerState<SnowballFightApp> {
     title: 'Snowball Fight',
     debugShowCheckedModeBanner: false,
     theme: buildTheme(),
+    darkTheme: buildTheme(Brightness.dark),
+    themeMode: ref.watch(settingsProvider.select((s) => s.themeMode)),
     routerConfig: _router,
     // Large system text is respected up to what fits short landscape screens.
     builder: (context, child) => MediaQuery.withClampedTextScaling(

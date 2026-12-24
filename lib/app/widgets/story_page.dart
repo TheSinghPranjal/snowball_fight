@@ -26,7 +26,7 @@ class CoinBadge extends ConsumerWidget {
           children: [
             const GameIcon('ui/coin', size: 28),
             const SizedBox(width: 6),
-            Text('$coins', style: AppText.button.copyWith(fontSize: 20)),
+            SketchText('$coins', style: AppText.button.copyWith(fontSize: 20)),
           ],
         ),
       ),
@@ -82,7 +82,7 @@ class StoryPage extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(title, maxLines: 1, style: AppText.title.copyWith(fontSize: 22)),
+                        child: SketchText(title, maxLines: 1, style: AppText.title.copyWith(fontSize: 22)),
                       ),
                     ),
                   ),
@@ -121,7 +121,7 @@ Future<T?> showSketchDialog<T>(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(title, style: AppText.title, textAlign: TextAlign.center),
+              SketchText(title, style: AppText.title, textAlign: TextAlign.center),
               const SizedBox(height: 10),
               content,
               const SizedBox(height: 16),
@@ -152,7 +152,7 @@ void showSketchMessage(BuildContext context, String text) {
           child: SketchBox(
             color: Palette.sunshine,
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-            child: Text(text, style: AppText.button, textAlign: TextAlign.center),
+            child: SketchText(text, style: AppText.button, textAlign: TextAlign.center),
           ),
         ),
       ),

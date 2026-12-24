@@ -76,12 +76,12 @@ class ResultPanel extends StatelessWidget {
                           child: Column(
                             spacing: 8,
                             children: [
-                              FittedBox(child: Text(_title, style: AppText.title.copyWith(fontSize: 32))),
+                              FittedBox(child: SketchText(_title, style: AppText.title.copyWith(fontSize: 32))),
                               if (result.won) ...[
                                 _StarShow(stars: result.stars),
                                 _Stats(result: result, coins: r?.coins.total ?? 0),
                               ] else
-                                Text(
+                                SketchText(
                                   _encouragement[result.stats.throws % _encouragement.length],
                                   style: AppText.body.copyWith(fontSize: 21),
                                   textAlign: TextAlign.center,
@@ -138,7 +138,7 @@ class _Banner extends StatelessWidget {
       spacing: 10,
       children: [
         GameIcon(icon, size: 34),
-        Flexible(child: Text(text, style: AppText.body)),
+        Flexible(child: SketchText(text, style: AppText.body)),
       ],
     ),
   );
@@ -157,9 +157,9 @@ class _Stats extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           spacing: 5,
-          children: [GameIcon(icon, size: 30), Text(value, style: AppText.title.copyWith(fontSize: 22))],
+          children: [GameIcon(icon, size: 30), SketchText(value, style: AppText.title.copyWith(fontSize: 22))],
         ),
-        Text(label, style: AppText.small),
+        SketchText(label, style: AppText.small),
       ],
     );
     return Row(

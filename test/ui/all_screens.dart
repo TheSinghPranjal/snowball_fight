@@ -2,6 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snowball_fight/app/router/app_router.dart';
 
+import 'package:material_ui/material_ui.dart' show ThemeMode;
+import 'package:snowball_fight/features/settings/settings_controller.dart';
+
 import 'app_harness.dart';
 
 /// Every menu at every screen shape. Any overflow or exception fails.
@@ -20,11 +23,14 @@ void testAllScreens(String sizeName, Size size) {
     'settings': Routes.settings,
     'howto': Routes.howToPlay,
   };
-  for (final r in routes.entries) {
-    testWidgets('${r.key} fits $sizeName', (tester) async {
-      await pumpApp(tester, location: r.value, save: midGameSave(), size: size);
+  for (final (mode, r) in [
+    for (final m in [ThemeMode.light, ThemeMode.dark])
+      for (final r in routes.entries) (m, r),
+  ]) {
+    testWidgets('${r.key} fits $sizeName, ${mode.name}', (tester) async {
+      await pumpApp(tester, location: r.value, save: midGameSave(), size: size, settings: GameSettings(themeMode: mode));
       expect(tester.takeException(), isNull);
-      await shot(tester, '${sizeName}_${r.key}');
+      await shot(tester, '${mode == ThemeMode.dark ? 'dark_' : ''}${sizeName}_${r.key}');
     });
   }
 }

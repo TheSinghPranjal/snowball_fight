@@ -13,6 +13,14 @@ import 'package:snowball_fight/features/profile/progress_controller.dart';
 
 import '../helpers/battle_harness.dart';
 
+class _FlakyStore extends MemorySaveStore {
+  bool full = true;
+
+  @override
+  Future<void> write(Map<String, dynamic> value) async =>
+      full ? throw const FileSystemException('disk full') : super.write(value);
+}
+
 void main() {
   late MemorySaveStore store;
   late DateTime now;
@@ -121,6 +129,29 @@ void main() {
     expect(s.levelStars, {'w1_l01': 1});
     expect(s.inventory, {'ice_guard': 2});
     expect(s.counters, isEmpty);
+  });
+
+  test('wrongly typed fields fall back without losing the rest', () {
+    final s = SaveData.fromJson({'version': 'two', 'coins': 'many', 'playerName': 7, 'tutorialDone': 'yes', 'dailyIndex': true, 'levelStars': {'w1_l01': 3}});
+    expect(s.levelStars, {'w1_l01': 3});
+    expect(s.coins, SaveData.startingCoins);
+    expect(s.playerName, 'Snow Star');
+  });
+
+  test('a full disk never stops the game, and saving recovers', () async {
+    final broken = _FlakyStore();
+    final c = ProviderContainer(overrides: [
+      campaignProvider.overrideWithValue(loadCampaign()),
+      saveStoreProvider.overrideWithValue(broken),
+    ]);
+    addTearDown(c.dispose);
+    final p = c.read(progressProvider.notifier)..setHero('moss');
+    await p.flush();
+    expect(c.read(progressProvider).heroId, 'moss');
+    broken.full = false;
+    p.setName('Icy');
+    await p.flush();
+    expect(broken.data!['heroId'], 'moss');
   });
 
   test('disk store survives a reopen and a damaged record', () async {

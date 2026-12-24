@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/constants/game_constants.dart';
@@ -46,8 +47,11 @@ class ProgressController extends Notifier<SaveData> {
     final store = ref.read(saveStoreProvider);
     // Writes are chained so an older snapshot can never land last.
     _pendingWrite = _pendingWrite
-        .catchError((Object _) {})
-        .then((_) => store.write(json));
+        .then((_) => store.write(json))
+        .catchError((Object e) {
+          // Play goes on; the next change writes everything again.
+          if (kDebugMode) debugPrint('Progress not saved: $e');
+        });
     unawaited(_pendingWrite);
   }
 

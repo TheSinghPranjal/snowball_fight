@@ -34,8 +34,8 @@ class ProfileScreen extends ConsumerWidget {
       spacing: 8,
       children: [
         GameIcon(icon, size: 26),
-        Expanded(child: Text(label, style: AppText.body)),
-        Text(value, style: AppText.button),
+        Expanded(child: SketchText(label, style: AppText.body)),
+        SketchText(value, style: AppText.button),
       ],
     );
 
@@ -61,7 +61,7 @@ class ProfileScreen extends ConsumerWidget {
                         padding: const EdgeInsets.all(8),
                         onPressed: () => progress.setName(snowNames[(nameIndex + 1) % snowNames.length]),
                       ),
-                      Flexible(child: Text(save.playerName, style: AppText.title)),
+                      Flexible(child: SketchText(save.playerName, style: AppText.title)),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -92,7 +92,7 @@ class ProfileScreen extends ConsumerWidget {
                                           ),
                                         ),
                                       ),
-                                      Text(h.value, style: AppText.button),
+                                      SketchText(h.value, style: AppText.button),
                                     ],
                                   ),
                                 ),

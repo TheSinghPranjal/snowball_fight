@@ -16,6 +16,26 @@ abstract final class Palette {
   static const disabled = Color(0xFFD3DEE8);
 }
 
+/// Dark Mode counterparts. Only neutral surfaces change; the crayon colours
+/// stay bright, so buttons look and read the same in both modes.
+abstract final class NightPalette {
+  static const surface = Color(0xFF2A3C55);
+  static const disabled = Color(0xFF465872);
+  static const text = Color(0xFFF3F6FB);
+  static const textSoft = Color(0xFFC3D0E0);
+
+  /// Pencil line around dark surfaces, and around bright ones.
+  static const outline = Color(0xFF9DB2CC);
+  static const outlineOnBright = Color(0xFF1B2838);
+
+  /// Uncoloured part of progress bars; dark labels stay readable on it.
+  static const track = Color(0xFFC9D5E3);
+
+  /// Laid over the painted scenery behind menus.
+  static const veil = Color(0xB3101B2E);
+  static const backdrop = Color(0xFF16233A);
+}
+
 abstract final class AppText {
   static const title = TextStyle(
     fontFamily: 'Sniglet',
@@ -45,19 +65,24 @@ abstract final class AppText {
   );
 }
 
-ThemeData buildTheme() => ThemeData(
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: Palette.sky,
-    surface: Palette.snow,
-    onSurface: Palette.ink,
-  ),
-  scaffoldBackgroundColor: Palette.icyBlue,
-  fontFamily: 'PatrickHand',
-  textTheme: const TextTheme(bodyMedium: AppText.body),
-  pageTransitionsTheme: const PageTransitionsTheme(
-    builders: {
-      TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-      TargetPlatform.iOS: FadeForwardsPageTransitionsBuilder(),
-    },
-  ),
-);
+ThemeData buildTheme([Brightness brightness = Brightness.light]) {
+  final dark = brightness == Brightness.dark;
+  final text = dark ? NightPalette.text : Palette.ink;
+  return ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: Palette.sky,
+      brightness: brightness,
+      surface: dark ? NightPalette.surface : Palette.snow,
+      onSurface: text,
+    ),
+    scaffoldBackgroundColor: dark ? NightPalette.backdrop : Palette.icyBlue,
+    fontFamily: 'PatrickHand',
+    textTheme: TextTheme(bodyMedium: AppText.body.copyWith(color: text)),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.iOS: FadeForwardsPageTransitionsBuilder(),
+      },
+    ),
+  );
+}

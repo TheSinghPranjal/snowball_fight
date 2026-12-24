@@ -50,3 +50,14 @@ app.*.map.json
 *.keystore
 *.p12
 *.mobileprovision
+*.pem
+*.key
+*.pepk
+*service-account*.json
+*service_account*.json
+.env
+.env.*
+!.env.example
+
+# Symbols for reading obfuscated crash reports; keep a private copy
+/release-symbols/

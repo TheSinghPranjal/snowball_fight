@@ -40,7 +40,7 @@ class MissionsScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             spacing: 6,
                             children: [
-                              Text(m.title, style: AppText.button),
+                              SketchText(m.title, style: AppText.button),
                               SketchBar(
                                 value: progress.missionProgress(m) / m.goal,
                                 color: Palette.mint,
@@ -73,7 +73,7 @@ class MissionsScreen extends ConsumerWidget {
               const Center(
                 child: SketchBox(
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-                  child: Text('Missions are just for fun. New ones arrive every day!', style: AppText.body),
+                  child: SketchText('Missions are just for fun. New ones arrive every day!', style: AppText.body),
                 ),
               ),
             ],

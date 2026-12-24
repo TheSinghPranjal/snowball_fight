@@ -183,7 +183,7 @@ class _TeamStatus extends StatelessWidget {
             border: 2,
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text(objective, style: AppText.small.copyWith(color: Palette.ink, fontSize: 15 * k)),
+              child: SketchText(objective, style: AppText.small.copyWith(color: Palette.ink, fontSize: 15 * k)),
             ),
           ),
         ],
@@ -282,7 +282,7 @@ class _Intro extends StatelessWidget {
     child: SketchBox(
       color: Palette.sunshine,
       padding: const EdgeInsets.symmetric(horizontal: 34, vertical: 12),
-      child: Text('Ready, steady...', style: AppText.title.copyWith(fontSize: 34)),
+      child: SketchText('Ready, steady...', style: AppText.title.copyWith(fontSize: 34)),
     ),
   );
 }
@@ -312,7 +312,7 @@ class _TutorialBubble extends StatelessWidget {
         spacing: 10 * k,
         children: [
           GameIcon(icon, size: 34 * k),
-          Flexible(child: Text(text, style: AppText.button.copyWith(fontSize: 16 * k))),
+          Flexible(child: SketchText(text, style: AppText.button.copyWith(fontSize: 16 * k))),
         ],
       ),
     );

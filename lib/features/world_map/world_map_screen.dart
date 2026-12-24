@@ -112,7 +112,7 @@ class _RegionCard extends StatelessWidget {
               const SizedBox(height: 7),
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text('$number. ${region.name}', style: AppText.button),
+                child: SketchText('$number. ${region.name}', style: AppText.button),
               ),
               const SizedBox(height: 3),
               if (unlocked) ...[
@@ -120,13 +120,13 @@ class _RegionCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const GameIcon('ui/star', size: 19),
-                    Text(' $stars/${total * 3}', style: AppText.small),
+                    SketchText(' $stars/${total * 3}', style: AppText.small),
                     const SizedBox(width: 12),
                     Opacity(
                       opacity: championBeaten ? 1 : 0.3,
                       child: const GameIcon('ui/crown', size: 21),
                     ),
-                    Text(championBeaten ? ' Won!' : ' Champion', style: AppText.small),
+                    SketchText(championBeaten ? ' Won!' : ' Champion', style: AppText.small),
                   ],
                 ),
                 const SizedBox(height: 5),
@@ -137,7 +137,7 @@ class _RegionCard extends StatelessWidget {
                   children: [
                     GameIcon('ui/lock', size: 28),
                     SizedBox(width: 6),
-                    Text('Locked', style: AppText.body),
+                    SketchText('Locked', style: AppText.body),
                   ],
                 ),
             ],

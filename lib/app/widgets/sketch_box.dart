@@ -4,6 +4,50 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/palette.dart';
 
+/// Tells text whether it sits on a dark panel.
+class _Surface extends InheritedWidget {
+  const _Surface({required this.dark, required super.child});
+
+  final bool dark;
+
+  static bool isDark(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_Surface>()?.dark ?? false;
+
+  @override
+  bool updateShouldNotify(_Surface old) => old.dark != dark;
+}
+
+/// [Text] whose ink turns pale on dark panels. Identical to [Text] in Light
+/// Mode and on brightly coloured buttons.
+class SketchText extends StatelessWidget {
+  const SketchText(this.data, {super.key, this.style, this.textAlign, this.maxLines, this.overflow});
+
+  final String data;
+  final TextStyle? style;
+  final TextAlign? textAlign;
+  final int? maxLines;
+  final TextOverflow? overflow;
+
+  /// [style] adjusted for the panel around [context].
+  static TextStyle? adapt(BuildContext context, TextStyle? style) {
+    if (!_Surface.isDark(context)) return style;
+    return switch (style?.color) {
+      Palette.ink => style!.copyWith(color: NightPalette.text),
+      Palette.inkSoft => style!.copyWith(color: NightPalette.textSoft),
+      _ => style,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) => Text(
+    data,
+    style: adapt(context, style),
+    textAlign: textAlign,
+    maxLines: maxLines,
+    overflow: overflow,
+  );
+}
+
 /// A rounded panel that looks drawn with pencil and filled with crayon.
 class SketchBox extends StatelessWidget {
   const SketchBox({
@@ -30,14 +74,41 @@ class SketchBox extends StatelessWidget {
   final double fill;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: _SketchPainter(color, radius, border, shadow, seed, fill),
-    child: Padding(padding: padding, child: child),
-  );
+  Widget build(BuildContext context) {
+    final night = Theme.of(context).brightness == Brightness.dark;
+    final surface = !night
+        ? color
+        : switch (color) {
+            Palette.snow => NightPalette.surface,
+            Palette.disabled => NightPalette.disabled,
+            _ => color,
+          };
+    final darkSurface = surface != color;
+    return CustomPaint(
+      painter: _SketchPainter(
+        surface,
+        radius,
+        border,
+        shadow,
+        seed,
+        fill,
+        outline: !night
+            ? Palette.ink
+            : darkSurface
+            ? NightPalette.outline
+            : NightPalette.outlineOnBright,
+        track: night ? NightPalette.track : Palette.snow,
+      ),
+      child: _Surface(
+        dark: darkSurface,
+        child: Padding(padding: padding, child: child),
+      ),
+    );
+  }
 }
 
 class _SketchPainter extends CustomPainter {
-  _SketchPainter(this.color, this.radius, this.border, this.shadow, this.seed, this.fill);
+  _SketchPainter(this.color, this.radius, this.border, this.shadow, this.seed, this.fill, {required this.outline, required this.track});
 
   final Color color;
   final double radius;
@@ -45,6 +116,8 @@ class _SketchPainter extends CustomPainter {
   final bool shadow;
   final int seed;
   final double fill;
+  final Color outline;
+  final Color track;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -62,7 +135,7 @@ class _SketchPainter extends CustomPainter {
     }
     canvas.save();
     canvas.clipRRect(shape);
-    if (fill < 1) canvas.drawRect(rect, Paint()..color = Palette.snow);
+    if (fill < 1) canvas.drawRect(rect, Paint()..color = track);
     final inner = Rect.fromLTWH(0, 0, size.width * fill, size.height);
     canvas
       ..clipRect(inner)
@@ -117,7 +190,7 @@ class _SketchPainter extends CustomPainter {
         path..close(),
         pencil
           ..strokeWidth = pass == 0 ? border : border * 0.4
-          ..color = Palette.ink.withValues(alpha: pass == 0 ? 1 : 0.5),
+          ..color = outline.withValues(alpha: pass == 0 ? 1 : 0.5),
       );
     }
   }
@@ -125,6 +198,8 @@ class _SketchPainter extends CustomPainter {
   @override
   bool shouldRepaint(_SketchPainter old) =>
       old.color != color ||
+      old.outline != outline ||
+      old.track != track ||
       old.fill != fill ||
       old.radius != radius ||
       old.border != border ||

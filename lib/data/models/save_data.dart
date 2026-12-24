@@ -41,10 +41,13 @@ class SaveData {
       return l is List ? l.whereType<String>().toList() : fallback;
     }
 
+    // A field of the wrong type falls back too, instead of losing the save.
+    T? as<T>(String key) => j[key] is T ? j[key] as T : null;
+
     return SaveData(
-      playerName: j['playerName'] as String? ?? d.playerName,
-      heroId: j['heroId'] as String? ?? d.heroId,
-      coins: ((j['coins'] as num?)?.toInt() ?? d.coins).clamp(0, 9999999),
+      playerName: as<String>('playerName') ?? d.playerName,
+      heroId: as<String>('heroId') ?? d.heroId,
+      coins: (as<num>('coins')?.toInt() ?? d.coins).clamp(0, 9999999),
       inventory: {
         for (final e in ints('inventory', d.inventory).entries)
           if (ItemCatalog.byId(e.key) != null && e.value > 0) e.key: e.value,
@@ -54,12 +57,12 @@ class SaveData {
           if (ItemCatalog.byId(id) != null) id,
       ],
       levelStars: ints('levelStars'),
-      lastLevelId: j['lastLevelId'] as String?,
-      tutorialDone: j['tutorialDone'] as bool? ?? false,
-      lastRewardedSession: j['lastRewardedSession'] as String?,
-      dailyIndex: (j['dailyIndex'] as num?)?.toInt() ?? 0,
-      lastDailyClaim: j['lastDailyClaim'] as String?,
-      missionDay: j['missionDay'] as String?,
+      lastLevelId: as<String>('lastLevelId'),
+      tutorialDone: as<bool>('tutorialDone') ?? false,
+      lastRewardedSession: as<String>('lastRewardedSession'),
+      dailyIndex: as<num>('dailyIndex')?.toInt() ?? 0,
+      lastDailyClaim: as<String>('lastDailyClaim'),
+      missionDay: as<String>('missionDay'),
       missionProgress: ints('missionProgress'),
       claimedMissions: strings('claimedMissions'),
       counters: ints('counters'),
@@ -73,12 +76,13 @@ class SaveData {
   /// Upgrades older layouts one version at a time.
   static Map<String, dynamic> _migrate(Map<String, dynamic> raw) {
     final j = Map<String, dynamic>.of(raw);
-    var version = (j['version'] as num?)?.toInt() ?? 1;
+    final stored = j['version'];
+    var version = stored is num ? stored.toInt() : 1;
     if (version < 2) {
       // v1 stored a plain list of finished levels, before stars existed.
       final completed = j.remove('completedLevels');
       if (completed is List && j['levelStars'] == null) {
-        j['levelStars'] = {for (final id in completed) id as String: 1};
+        j['levelStars'] = {for (final id in completed.whereType<String>()) id: 1};
       }
       version = 2;
     }

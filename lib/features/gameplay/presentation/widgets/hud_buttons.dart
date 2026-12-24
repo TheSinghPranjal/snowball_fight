@@ -233,7 +233,7 @@ class _Face extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) GameIcon(icon!, size: size * (text == null ? iconScale : 0.48), flip: flip),
-                  if (text != null) Text(text!, style: AppText.button.copyWith(fontSize: size * (icon == null ? 0.3 : 0.2))),
+                  if (text != null) SketchText(text!, style: AppText.button.copyWith(fontSize: size * (icon == null ? 0.3 : 0.2))),
                 ],
               ),
             ),
@@ -247,7 +247,7 @@ class _Face extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: size * 0.12),
                   border: 1.6,
                   shadow: false,
-                  child: Text('$count', style: AppText.small.copyWith(color: Palette.ink, fontSize: size * 0.3)),
+                  child: SketchText('$count', style: AppText.small.copyWith(color: Palette.ink, fontSize: size * 0.3)),
                 ),
               ),
           ],

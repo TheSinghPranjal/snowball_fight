@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,7 +35,10 @@ class Bootstrap extends StatefulWidget {
 class _BootstrapState extends State<Bootstrap> {
   late final Future<_Services> _services = _start();
 
-  static Future<_Services> _start() async {
+  /// Follows the device until the saved choice has been read.
+  ThemeMode _themeMode = ThemeMode.system;
+
+  Future<_Services> _start() async {
     final audio = FlameGameAudio();
     final results = await Future.wait<Object?>([
       const CampaignRepository().load(rootBundle),
@@ -59,16 +63,18 @@ class _BootstrapState extends State<Bootstrap> {
       final dir = await getApplicationSupportDirectory();
       return await HiveSaveStore.open(dir.path);
     } on Object catch (e) {
-      debugPrint('Save file unavailable: $e');
+      if (kDebugMode) debugPrint('Save file unavailable: $e');
       return MemorySaveStore();
     }
   }
 
-  static Future<SettingsStore> _openSettings() async {
+  Future<SettingsStore> _openSettings() async {
     try {
-      return await PrefsSettingsStore.open();
+      final store = await PrefsSettingsStore.open();
+      if (mounted) setState(() => _themeMode = store.read().themeMode);
+      return store;
     } on Object catch (e) {
-      debugPrint('Settings unavailable: $e');
+      if (kDebugMode) debugPrint('Settings unavailable: $e');
       return MemorySettingsStore();
     }
   }
@@ -78,7 +84,14 @@ class _BootstrapState extends State<Bootstrap> {
     future: _services,
     builder: (context, snapshot) {
       final s = snapshot.data;
-      if (s == null) return const SplashScreen();
+      if (s == null) {
+        return SplashScreen(
+          themeMode: _themeMode,
+          message: snapshot.hasError
+              ? 'Oops! Please close the game and open it again.'
+              : 'Rolling snowballs...',
+        );
+      }
       return ProviderScope(
         overrides: [
           campaignProvider.overrideWithValue(s.campaign),
@@ -93,13 +106,18 @@ class _BootstrapState extends State<Bootstrap> {
 }
 
 class SplashScreen extends StatelessWidget {
-  const SplashScreen({super.key});
+  const SplashScreen({super.key, required this.message, this.themeMode = ThemeMode.system});
+
+  final String message;
+  final ThemeMode themeMode;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
     theme: buildTheme(),
-    home: const Scaffold(
+    darkTheme: buildTheme(Brightness.dark),
+    themeMode: themeMode,
+    home: Scaffold(
       body: StoryBackground(
         child: Center(
           child: FittedBox(
@@ -107,11 +125,11 @@ class SplashScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                GameLogo(size: 46),
-                FighterView(id: 'pip', anims: [FighterAnim.walk], size: 170),
+                const GameLogo(size: 46),
+                const FighterView(id: 'pip', anims: [FighterAnim.walk], size: 170),
                 SketchBox(
-                  padding: EdgeInsets.symmetric(horizontal: 18, vertical: 6),
-                  child: Text('Rolling snowballs...', style: AppText.body),
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+                  child: SketchText(message, style: AppText.body),
                 ),
               ],
             ),

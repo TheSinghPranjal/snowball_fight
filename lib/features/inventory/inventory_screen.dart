@@ -55,7 +55,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
           ? const Center(
               child: SketchBox(
                 padding: EdgeInsets.all(22),
-                child: Text('Your bag is empty. Visit the shop to fill it!', style: AppText.body),
+                child: SketchText('Your bag is empty. Visit the shop to fill it!', style: AppText.body),
               ),
             )
           : Row(
@@ -68,12 +68,12 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                     child: ListView(
                       padding: EdgeInsets.zero,
                       children: [
-                        Text('Carrying $carried of ${GameConstants.battleBagSize} into battle', style: AppText.small),
+                        SketchText('Carrying $carried of ${GameConstants.battleBagSize} into battle', style: AppText.small),
                         for (final g in _groups.entries)
                           if (owned.any((i) => i.category == g.key)) ...[
                             Padding(
                               padding: const EdgeInsets.only(top: 8, bottom: 6),
-                              child: Text(g.value, style: AppText.button),
+                              child: SketchText(g.value, style: AppText.button),
                             ),
                             Wrap(
                               spacing: 10,
@@ -142,7 +142,7 @@ class _Tile extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     border: 1.5,
                     shadow: false,
-                    child: Text('$quantity', style: AppText.small),
+                    child: SketchText('$quantity', style: AppText.small),
                   ),
                 ),
               if (equipped)
@@ -172,9 +172,9 @@ class _Details extends ConsumerWidget {
                 children: [
                   GameIcon('items/${item.id}', size: 76),
                   const SizedBox(height: 4),
-                  Text(item.name, style: AppText.title.copyWith(fontSize: 20), textAlign: TextAlign.center),
+                  SketchText(item.name, style: AppText.title.copyWith(fontSize: 20), textAlign: TextAlign.center),
                   const SizedBox(height: 4),
-                  Text(item.description, style: AppText.body, textAlign: TextAlign.center),
+                  SketchText(item.description, style: AppText.body, textAlign: TextAlign.center),
                 ],
               ),
             ),

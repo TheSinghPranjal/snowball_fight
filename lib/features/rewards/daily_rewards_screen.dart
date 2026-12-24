@@ -50,7 +50,7 @@ class DailyRewardsScreen extends ConsumerWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            Text('Gift ${i + 1}', style: AppText.small.copyWith(color: Palette.ink)),
+                            SketchText('Gift ${i + 1}', style: AppText.small.copyWith(color: Palette.ink)),
                             GameIcon(
                               i < position
                                   ? 'ui/check'
@@ -59,7 +59,7 @@ class DailyRewardsScreen extends ConsumerWidget {
                                   : 'ui/coin',
                               size: 46,
                             ),
-                            Text(
+                            SketchText(
                               '+${DailyRewards.coins[i]}',
                               style: AppText.button.copyWith(fontSize: 16),
                             ),
@@ -83,7 +83,7 @@ class DailyRewardsScreen extends ConsumerWidget {
               ),
               const SketchBox(
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-                child: Text('Miss a day? No problem, your next gift waits for you.', style: AppText.body),
+                child: SketchText('Miss a day? No problem, your next gift waits for you.', style: AppText.body),
               ),
             ],
           ),

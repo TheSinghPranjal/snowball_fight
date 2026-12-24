@@ -57,10 +57,10 @@ class AchievementsScreen extends ConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     spacing: 3,
                     children: [
-                      Text(a.title, style: AppText.button.copyWith(fontSize: 16), maxLines: 1, overflow: TextOverflow.ellipsis),
-                      Text(a.description, style: AppText.small.copyWith(color: Palette.ink), maxLines: 1, overflow: TextOverflow.ellipsis),
+                      SketchText(a.title, style: AppText.button.copyWith(fontSize: 16), maxLines: 1, overflow: TextOverflow.ellipsis),
+                      SketchText(a.description, style: AppText.small.copyWith(color: Palette.ink), maxLines: 1, overflow: TextOverflow.ellipsis),
                       if (earned)
-                        const Text('Earned!', style: AppText.body)
+                        const SketchText('Earned!', style: AppText.body)
                       else
                         SketchBar(value: count / a.goal, color: Palette.lavender, height: 18, label: '$count / ${a.goal}'),
                     ],

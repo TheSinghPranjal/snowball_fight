@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/gameplay/game/game_assets.dart';
+import '../theme/palette.dart';
 
 /// The battle scenery reused behind menus, with drifting clouds, birds and
 /// falling snow.
@@ -88,6 +89,8 @@ class _StoryBackgroundState extends State<StoryBackground>
               ],
             ),
           ),
+          if (Theme.of(context).brightness == Brightness.dark)
+            const ColoredBox(color: NightPalette.veil),
           IgnorePointer(
             child: RepaintBoundary(child: CustomPaint(painter: _SkyLife(_time))),
           ),

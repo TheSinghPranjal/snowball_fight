@@ -34,6 +34,8 @@ abstract final class Routes {
 
 GoRouter buildRouter({String initialLocation = Routes.home}) => GoRouter(
   initialLocation: initialLocation,
+  // Other apps can start this one with a route of their choice; ignore it.
+  overridePlatformDefaultLocation: true,
   routes: [
     GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
     GoRoute(path: Routes.map, builder: (_, _) => const WorldMapScreen()),

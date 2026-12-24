@@ -66,10 +66,10 @@ class _HowToPlayScreenState extends ConsumerState<HowToPlayScreen> {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         spacing: 10,
-                        children: [GameIcon(icon, size: 44), Text(title, style: AppText.title)],
+                        children: [GameIcon(icon, size: 44), SketchText(title, style: AppText.title)],
                       ),
-                      Text(text, style: AppText.body.copyWith(fontSize: 21), textAlign: TextAlign.center),
-                      Text('${_page + 1} of ${pages.length}', style: AppText.small),
+                      SketchText(text, style: AppText.body.copyWith(fontSize: 21), textAlign: TextAlign.center),
+                      SketchText('${_page + 1} of ${pages.length}', style: AppText.small),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         spacing: 12,

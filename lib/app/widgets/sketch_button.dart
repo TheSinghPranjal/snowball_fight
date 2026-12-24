@@ -66,7 +66,7 @@ class _SketchButtonState extends ConsumerState<SketchButton> {
         Flexible(
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(
+            child: SketchText(
               widget.label!,
               maxLines: 1,
               style: AppText.button.copyWith(

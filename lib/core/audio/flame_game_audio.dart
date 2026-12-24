@@ -39,7 +39,7 @@ class FlameGameAudio implements GameAudio {
     try {
       await action();
     } on Object catch (e) {
-      debugPrint('Audio skipped: $e');
+      if (kDebugMode) debugPrint('Audio skipped: $e');
     }
   }
 

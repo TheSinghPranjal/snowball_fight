@@ -1,10 +1,12 @@
 import 'package:flame/game.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:snowball_fight/app/bootstrap.dart';
 import 'package:snowball_fight/app/providers.dart';
+import 'package:snowball_fight/app/router/app_router.dart';
 import 'package:snowball_fight/features/gameplay/game/hud_state.dart';
 import 'package:snowball_fight/features/gameplay/game/snowball_game.dart';
 
@@ -69,6 +71,17 @@ void main() {
     await t.pump(const Duration(seconds: 3));
     debugPrint('PLAYED throws=${g.battle.stats.throws} hits=${g.battle.stats.hits} dodges=${g.battle.stats.dodges}');
 
+    // Dark Mode is chosen in Settings and must survive the relaunch too.
+    await t.tap(find.text('Levels'));
+    await t.pump(const Duration(seconds: 1));
+    GoRouter.of(t.element(find.byType(Scaffold).last)).go(Routes.settings);
+    await until(t, () => shown('Light or dark?'), 'settings');
+    await t.ensureVisible(find.text('Dark'));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.text('Dark'));
+    await t.pump(const Duration(seconds: 2));
+    expect(Theme.of(t.element(find.text('Settings'))).brightness, Brightness.dark);
+
     // Relaunch: a fresh app that reads the same storage.
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(Bootstrap(key: UniqueKey()));
@@ -77,6 +90,9 @@ void main() {
     expect(save.levelStars, contains('w1_l01'));
     expect(save.coins, greaterThan(60));
     expect(shown('Continue'), isTrue);
+    expect(container(t).read(settingsProvider).themeMode, ThemeMode.dark);
+    expect(Theme.of(t.element(find.text('PLAY'))).brightness, Brightness.dark);
+    await container(t).read(settingsProvider.notifier).change((s) => s.copyWith(themeMode: ThemeMode.system));
     await container(t).read(audioProvider).dispose();
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 1));

@@ -45,7 +45,7 @@ class SettingsScreen extends ConsumerWidget {
                   SettingSwitch('Sounds', s.sound, (v) => change((s) => s.copyWith(sound: v))),
                   SettingSwitch('Vibration', s.vibration, (v) => change((s) => s.copyWith(vibration: v))),
                   const SizedBox(height: 10),
-                  const Text('How tricky?', style: AppText.button),
+                  const SketchText('How tricky?', style: AppText.button),
                   const SizedBox(height: 6),
                   Row(
                     spacing: 8,
@@ -79,7 +79,35 @@ class SettingsScreen extends ConsumerWidget {
                   SettingSwitch('Easy throw', s.simpleThrow, (v) => change((s) => s.copyWith(simpleThrow: v)), hint: 'Tap an opponent to throw at them.'),
                   SettingSwitch('Let go to throw', s.releaseToThrow, (v) => change((s) => s.copyWith(releaseToThrow: v)), hint: 'Lift your finger to throw.'),
                   SettingSwitch('Dodge helper', s.dodgeHelper, (v) => change((s) => s.copyWith(dodgeHelper: v)), hint: 'Shows where snowballs will land.'),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 4),
+                  const SketchText('Light or dark?', style: AppText.button),
+                  const SizedBox(height: 4),
+                  Row(
+                    spacing: 8,
+                    children: [
+                      for (final (mode, label) in const [
+                        (ThemeMode.light, 'Light'),
+                        (ThemeMode.dark, 'Dark'),
+                        (ThemeMode.system, 'System'),
+                      ])
+                        Expanded(
+                          child: Semantics(
+                            selected: mode == s.themeMode,
+                            child: SketchButton(
+                              label: label,
+                              semanticLabel: mode == ThemeMode.system ? 'Same as device' : '$label mode',
+                              fontSize: 16,
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                              color: mode == s.themeMode ? Palette.sunshine : Palette.icyBlue,
+                              icon: mode == s.themeMode ? 'ui/check' : null,
+                              iconSize: 20,
+                              onPressed: () => change((s) => s.copyWith(themeMode: mode)),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
                   SketchButton(
                     label: 'For grown-ups',
                     icon: 'ui/lock',
@@ -100,7 +128,7 @@ class SettingsScreen extends ConsumerWidget {
     final reset = await showSketchDialog<bool>(
       context,
       title: 'For grown-ups',
-      content: const Text(
+      content: const SketchText(
         'This game works offline. It has no adverts, purchases, chat or '
         'accounts, and it collects no personal information. Progress is '
         'saved on this device.',
@@ -117,7 +145,7 @@ class SettingsScreen extends ConsumerWidget {
     final sure = await showSketchDialog<bool>(
       context,
       title: 'Erase all progress?',
-      content: const Text(
+      content: const SketchText(
         'Coins, items, stars and badges will be gone for good.',
         style: AppText.body,
         textAlign: TextAlign.center,
@@ -156,8 +184,8 @@ class SettingSwitch extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label, style: AppText.button),
-                    if (hint != null) Text(hint!, style: AppText.small),
+                    SketchText(label, style: AppText.button),
+                    if (hint != null) SketchText(hint!, style: AppText.small),
                   ],
                 ),
               ),
@@ -176,7 +204,7 @@ class SettingSwitch extends StatelessWidget {
                       // Words as well as colour, so state never relies on hue.
                       Align(
                         alignment: value ? const Alignment(-0.6, 0) : const Alignment(0.6, 0),
-                        child: Text(value ? 'On' : 'Off', style: AppText.small.copyWith(color: Palette.ink)),
+                        child: SketchText(value ? 'On' : 'Off', style: AppText.small.copyWith(color: Palette.ink)),
                       ),
                       AnimatedAlign(
                         duration: const Duration(milliseconds: 160),
@@ -206,18 +234,18 @@ Future<bool?> showParentGate(BuildContext context) {
     content: Column(
       spacing: 8,
       children: [
-        Text('What is $a x $b?', style: AppText.title),
+        SketchText('What is $a x $b?', style: AppText.title),
         SizedBox(
           width: 130,
-          child: TextField(
+          child: Builder(builder: (context) => TextField(
             controller: input,
             autofocus: true,
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
             textAlign: TextAlign.center,
-            style: AppText.title,
+            style: SketchText.adapt(context, AppText.title),
             decoration: const InputDecoration(border: OutlineInputBorder(), isDense: true),
-          ),
+          )),
         ),
       ],
     ),
