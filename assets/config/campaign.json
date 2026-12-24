@@ -1,0 +1,2115 @@
+{
+ "version": 1,
+ "enemies": [
+  {
+   "id": "cub",
+   "name": "Snow Cub",
+   "sprite": "cub",
+   "maxHealth": 40,
+   "moveSpeed": 60,
+   "reactionTime": 1.5,
+   "throwInterval": 2.6,
+   "aimTime": 0.95,
+   "flightTime": 1.65,
+   "accuracyError": 150,
+   "dodgeChance": 0.06,
+   "dodgeCooldown": 3.0,
+   "damage": 9,
+   "scale": 0.88,
+   "shieldChance": 0.0,
+   "powerVariance": 0.0,
+   "isBoss": false,
+   "patterns": [
+    "lob"
+   ]
+  },
+  {
+   "id": "cub_big",
+   "name": "Big Cub",
+   "sprite": "cub",
+   "maxHealth": 60,
+   "moveSpeed": 50,
+   "reactionTime": 1.4,
+   "throwInterval": 2.4,
+   "aimTime": 0.95,
+   "flightTime": 1.6,
+   "accuracyError": 120,
+   "dodgeChance": 0.05,
+   "dodgeCooldown": 3.0,
+   "damage": 11,
+   "scale": 1.02,
+   "shieldChance": 0.0,
+   "powerVariance": 0.0,
+   "isBoss": false,
+   "patterns": [
+    "lob"
+   ]
+  },
+  {
+   "id": "fox",
+   "name": "Frost Fox",
+   "sprite": "fox",
+   "maxHealth": 45,
+   "moveSpeed": 170,
+   "reactionTime": 0.95,
+   "throwInterval": 2.0,
+   "aimTime": 0.75,
+   "flightTime": 1.4,
+   "accuracyError": 105,
+   "dodgeChance": 0.32,
+   "dodgeCooldown": 3.0,
+   "damage": 10,
+   "scale": 0.95,
+   "shieldChance": 0.0,
+   "powerVariance": 0.08,
+   "isBoss": false,
+   "patterns": [
+    "lob"
+   ]
+  },
+  {
+   "id": "fox_scout",
+   "name": "Fox Scout",
+   "sprite": "fox",
+   "maxHealth": 38,
+   "moveSpeed": 210,
+   "reactionTime": 0.8,
+   "throwInterval": 1.9,
+   "aimTime": 0.7,
+   "flightTime": 1.3,
+   "accuracyError": 95,
+   "dodgeChance": 0.42,
+   "dodgeCooldown": 3.0,
+   "damage": 9,
+   "scale": 0.86,
+   "shieldChance": 0.0,
+   "powerVariance": 0.1,
+   "isBoss": false,
+   "patterns": [
+    "lob"
+   ]
+  },
+  {
+   "id": "penguin",
+   "name": "Penguin Pal",
+   "sprite": "penguin",
+   "maxHealth": 70,
+   "moveSpeed": 75,
+   "reactionTime": 1.05,
+   "throwInterval": 2.0,
+   "aimTime": 0.75,
+   "flightTime": 1.35,
+   "accuracyError": 85,
+   "dodgeChance": 0.08,
+   "dodgeCooldown": 3.0,
+   "damage": 11,
+   "scale": 0.92,
+   "shieldChance": 0.34,
+   "powerVariance": 0.1,
+   "isBoss": false,
+   "patterns": [
+    "lob"
+   ]
+  },
+  {
+   "id": "penguin_chill",
+   "name": "Chilly Penguin",
+   "sprite": "penguin",
+   "maxHealth": 60,
+   "moveSpeed": 85,
+   "reactionTime": 1.0,
+   "throwInterval": 2.1,
+   "aimTime": 0.8,
+   "flightTime": 1.35,
+   "accuracyError": 80,
+   "dodgeChance": 0.1,
+   "dodgeCooldown": 3.0,
+   "damage": 9,
+   "scale": 0.88,
+   "shieldChance": 0.25,
+   "powerVariance": 0.1,
+   "isBoss": false,
+   "patterns": [
+    "chill"
+   ]
+  },
+  {
+   "id": "goon",
+   "name": "Ice Goon",
+   "sprite": "goon",
+   "maxHealth": 90,
+   "moveSpeed": 95,
+   "reactionTime": 0.85,
+   "throwInterval": 1.8,
+   "aimTime": 0.7,
+   "flightTime": 1.25,
+   "accuracyError": 70,
+   "dodgeChance": 0.2,
+   "dodgeCooldown": 3.0,
+   "damage": 13,
+   "scale": 1.05,
+   "shieldChance": 0.1,
+   "powerVariance": 0.18,
+   "isBoss": false,
+   "patterns": [
+    "lob"
+   ]
+  },
+  {
+   "id": "goon_captain",
+   "name": "Goon Captain",
+   "sprite": "goon",
+   "maxHealth": 110,
+   "moveSpeed": 110,
+   "reactionTime": 0.8,
+   "throwInterval": 1.8,
+   "aimTime": 0.75,
+   "flightTime": 1.2,
+   "accuracyError": 60,
+   "dodgeChance": 0.25,
+   "dodgeCooldown": 3.0,
+   "damage": 13,
+   "scale": 1.12,
+   "shieldChance": 0.12,
+   "powerVariance": 0.2,
+   "isBoss": false,
+   "patterns": [
+    "lob",
+    "volley"
+   ]
+  },
+  {
+   "id": "boss_cub",
+   "name": "Bruno Big-Hug",
+   "sprite": "boss_cub",
+   "maxHealth": 190,
+   "moveSpeed": 60,
+   "reactionTime": 1.2,
+   "throwInterval": 1.9,
+   "aimTime": 1.1,
+   "flightTime": 1.55,
+   "accuracyError": 90,
+   "dodgeChance": 0.0,
+   "dodgeCooldown": 3.0,
+   "damage": 12,
+   "scale": 1.45,
+   "shieldChance": 0.0,
+   "powerVariance": 0.0,
+   "isBoss": true,
+   "patterns": [
+    "lob",
+    "volley"
+   ]
+  },
+  {
+   "id": "boss_fox",
+   "name": "Duchess Fern",
+   "sprite": "boss_fox",
+   "maxHealth": 230,
+   "moveSpeed": 170,
+   "reactionTime": 0.9,
+   "throwInterval": 1.7,
+   "aimTime": 0.95,
+   "flightTime": 1.35,
+   "accuracyError": 70,
+   "dodgeChance": 0.22,
+   "dodgeCooldown": 3.0,
+   "damage": 12,
+   "scale": 1.35,
+   "shieldChance": 0.0,
+   "powerVariance": 0.1,
+   "isBoss": true,
+   "patterns": [
+    "lob",
+    "volley",
+    "rain"
+   ]
+  },
+  {
+   "id": "boss_penguin",
+   "name": "Captain Waddle",
+   "sprite": "boss_penguin",
+   "maxHealth": 290,
+   "moveSpeed": 80,
+   "reactionTime": 0.9,
+   "throwInterval": 1.7,
+   "aimTime": 1.0,
+   "flightTime": 1.35,
+   "accuracyError": 60,
+   "dodgeChance": 0.0,
+   "dodgeCooldown": 3.0,
+   "damage": 13,
+   "scale": 1.45,
+   "shieldChance": 0.2,
+   "powerVariance": 0.1,
+   "isBoss": true,
+   "patterns": [
+    "chill",
+    "volley",
+    "rain"
+   ]
+  },
+  {
+   "id": "boss_goon",
+   "name": "King Frostbeard",
+   "sprite": "boss_goon",
+   "maxHealth": 380,
+   "moveSpeed": 95,
+   "reactionTime": 0.8,
+   "throwInterval": 1.55,
+   "aimTime": 1.0,
+   "flightTime": 1.25,
+   "accuracyError": 50,
+   "dodgeChance": 0.08,
+   "dodgeCooldown": 3.0,
+   "damage": 14,
+   "scale": 1.55,
+   "shieldChance": 0.1,
+   "powerVariance": 0.15,
+   "isBoss": true,
+   "patterns": [
+    "lob",
+    "volley",
+    "rain",
+    "chill"
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "id": "village",
+   "name": "Snowy Village",
+   "team": "Snow Cubs",
+   "championName": "Bruno Big-Hug",
+   "description": "Cosy cottages and cuddly cubs. A perfect place to learn!",
+   "background": "village",
+   "levels": [
+    {
+     "id": "w1_l01",
+     "regionId": "village",
+     "index": 1,
+     "name": "First Snowball",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub",
+       "x": 1020
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowman",
+       "x": 1330
+      }
+     ],
+     "enemyHealthScale": 0.9,
+     "enemyThrowSpeedScale": 0.94,
+     "enemyReactionScale": 1.35,
+     "enemyAccuracyScale": 1.4,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk your opponent!",
+     "coinReward": 25,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": false,
+     "tutorial": true,
+     "allowedItems": []
+    },
+    {
+     "id": "w1_l02",
+     "regionId": "village",
+     "index": 2,
+     "name": "Over the Snow Pile",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub",
+       "x": 1080
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowPile",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 0.922,
+     "enemyThrowSpeedScale": 0.951,
+     "enemyReactionScale": 1.311,
+     "enemyAccuracyScale": 1.356,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk your opponent!",
+     "coinReward": 27,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w1_l03",
+     "regionId": "village",
+     "index": 3,
+     "name": "Two Little Cubs",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub",
+       "x": 960
+      },
+      {
+       "type": "cub",
+       "x": 1260
+      }
+     ],
+     "objects": [],
+     "enemyHealthScale": 0.944,
+     "enemyThrowSpeedScale": 0.962,
+     "enemyReactionScale": 1.272,
+     "enemyAccuracyScale": 1.311,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 29,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w1_l04",
+     "regionId": "village",
+     "index": 4,
+     "name": "Garden Fence",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub",
+       "x": 1000
+      },
+      {
+       "type": "cub",
+       "x": 1300
+      }
+     ],
+     "objects": [
+      {
+       "type": "fence",
+       "x": 720
+      }
+     ],
+     "enemyHealthScale": 0.967,
+     "enemyThrowSpeedScale": 0.973,
+     "enemyReactionScale": 1.233,
+     "enemyAccuracyScale": 1.267,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 32,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w1_l05",
+     "regionId": "village",
+     "index": 5,
+     "name": "Snowman Square",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub",
+       "x": 960
+      },
+      {
+       "type": "cub_big",
+       "x": 1240
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowman",
+       "x": 680
+      }
+     ],
+     "enemyHealthScale": 0.989,
+     "enemyThrowSpeedScale": 0.984,
+     "enemyReactionScale": 1.194,
+     "enemyAccuracyScale": 1.222,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 34,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": false,
+     "unlocksSpecial": "aurora"
+    },
+    {
+     "id": "w1_l06",
+     "regionId": "village",
+     "index": 6,
+     "name": "Cub Club",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub",
+       "x": 920
+      },
+      {
+       "type": "cub",
+       "x": 1120
+      },
+      {
+       "type": "cub",
+       "x": 1340
+      }
+     ],
+     "objects": [],
+     "enemyHealthScale": 1.011,
+     "enemyThrowSpeedScale": 0.996,
+     "enemyReactionScale": 1.156,
+     "enemyAccuracyScale": 1.178,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 36,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w1_l07",
+     "regionId": "village",
+     "index": 7,
+     "name": "Bakery Lane",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub_big",
+       "x": 1000
+      },
+      {
+       "type": "cub_big",
+       "x": 1300
+      }
+     ],
+     "objects": [
+      {
+       "type": "crate",
+       "x": 720
+      },
+      {
+       "type": "snowman",
+       "x": 1440
+      }
+     ],
+     "enemyHealthScale": 1.033,
+     "enemyThrowSpeedScale": 1.007,
+     "enemyReactionScale": 1.117,
+     "enemyAccuracyScale": 1.133,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 38,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w1_l08",
+     "regionId": "village",
+     "index": 8,
+     "name": "Frosty Market",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub",
+       "x": 940
+      },
+      {
+       "type": "cub_big",
+       "x": 1160
+      },
+      {
+       "type": "cub",
+       "x": 1370
+      }
+     ],
+     "objects": [
+      {
+       "type": "crate",
+       "x": 690
+      }
+     ],
+     "enemyHealthScale": 1.056,
+     "enemyThrowSpeedScale": 1.018,
+     "enemyReactionScale": 1.078,
+     "enemyAccuracyScale": 1.089,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 41,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w1_l09",
+     "regionId": "village",
+     "index": 9,
+     "name": "Clock Tower Corner",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub_big",
+       "x": 960
+      },
+      {
+       "type": "cub",
+       "x": 1160
+      },
+      {
+       "type": "cub_big",
+       "x": 1360
+      }
+     ],
+     "objects": [
+      {
+       "type": "fence",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 1.078,
+     "enemyThrowSpeedScale": 1.029,
+     "enemyReactionScale": 1.039,
+     "enemyAccuracyScale": 1.044,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 43,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w1_l10",
+     "regionId": "village",
+     "index": 10,
+     "name": "Village Showdown",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub_big",
+       "x": 940
+      },
+      {
+       "type": "cub_big",
+       "x": 1160
+      },
+      {
+       "type": "cub_big",
+       "x": 1380
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowPile",
+       "x": 560
+      },
+      {
+       "type": "snowman",
+       "x": 730
+      }
+     ],
+     "enemyHealthScale": 1.1,
+     "enemyThrowSpeedScale": 1.04,
+     "enemyReactionScale": 1.0,
+     "enemyAccuracyScale": 1.0,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 45,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w1_boss",
+     "regionId": "village",
+     "index": 11,
+     "name": "Champion: Bruno Big-Hug",
+     "background": "village",
+     "worldWidth": 1560,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "boss_cub",
+       "x": 1220
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowPile",
+       "x": 680
+      }
+     ],
+     "enemyHealthScale": 1.0,
+     "enemyThrowSpeedScale": 1.04,
+     "enemyReactionScale": 1.0,
+     "enemyAccuracyScale": 1.0,
+     "maxAttackers": 1,
+     "victory": "defeatChampion",
+     "objective": "Out-throw Bruno Big-Hug!",
+     "coinReward": 85,
+     "stars": {
+      "healthFraction": 0.4,
+      "accuracy": 0.4
+     },
+     "isChampion": true
+    }
+   ]
+  },
+  {
+   "id": "forest",
+   "name": "Frozen Forest",
+   "team": "Frost Foxes",
+   "championName": "Duchess Fern",
+   "description": "Quick foxes dash between the tall snowy pines.",
+   "background": "forest",
+   "levels": [
+    {
+     "id": "w2_l01",
+     "regionId": "forest",
+     "index": 1,
+     "name": "Foxy Footprints",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "fox",
+       "x": 1060
+      }
+     ],
+     "objects": [
+      {
+       "type": "stump",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 0.9,
+     "enemyThrowSpeedScale": 0.94,
+     "enemyReactionScale": 1.15,
+     "enemyAccuracyScale": 1.2,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk your opponent!",
+     "coinReward": 40,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w2_l02",
+     "regionId": "forest",
+     "index": 2,
+     "name": "Pine Path",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "fox",
+       "x": 980
+      },
+      {
+       "type": "cub_big",
+       "x": 1300
+      }
+     ],
+     "objects": [
+      {
+       "type": "stump",
+       "x": 720
+      }
+     ],
+     "enemyHealthScale": 0.922,
+     "enemyThrowSpeedScale": 0.951,
+     "enemyReactionScale": 1.128,
+     "enemyAccuracyScale": 1.172,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 43,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w2_l03",
+     "regionId": "forest",
+     "index": 3,
+     "name": "Frozen Pond",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "fox",
+       "x": 980
+      },
+      {
+       "type": "fox",
+       "x": 1320
+      }
+     ],
+     "objects": [],
+     "enemyHealthScale": 0.944,
+     "enemyThrowSpeedScale": 0.962,
+     "enemyReactionScale": 1.106,
+     "enemyAccuracyScale": 1.144,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 46,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w2_l04",
+     "regionId": "forest",
+     "index": 4,
+     "name": "Wooden Bridge",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "fox_scout",
+       "x": 960
+      },
+      {
+       "type": "fox",
+       "x": 1280
+      }
+     ],
+     "objects": [
+      {
+       "type": "fence",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 0.967,
+     "enemyThrowSpeedScale": 0.973,
+     "enemyReactionScale": 1.083,
+     "enemyAccuracyScale": 1.117,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 48,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": false,
+     "unlocksSpecial": "iceDragon"
+    },
+    {
+     "id": "w2_l05",
+     "regionId": "forest",
+     "index": 5,
+     "name": "Quick Paws",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "fox_scout",
+       "x": 940
+      },
+      {
+       "type": "fox_scout",
+       "x": 1180
+      },
+      {
+       "type": "cub_big",
+       "x": 1420
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowPile",
+       "x": 690
+      }
+     ],
+     "enemyHealthScale": 0.989,
+     "enemyThrowSpeedScale": 0.984,
+     "enemyReactionScale": 1.061,
+     "enemyAccuracyScale": 1.089,
+     "maxAttackers": 1,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 51,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w2_l06",
+     "regionId": "forest",
+     "index": 6,
+     "name": "Whispering Pines",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "fox",
+       "x": 960
+      },
+      {
+       "type": "fox",
+       "x": 1190
+      },
+      {
+       "type": "fox_scout",
+       "x": 1420
+      }
+     ],
+     "objects": [
+      {
+       "type": "stump",
+       "x": 580
+      },
+      {
+       "type": "stump",
+       "x": 730
+      }
+     ],
+     "enemyHealthScale": 1.011,
+     "enemyThrowSpeedScale": 0.996,
+     "enemyReactionScale": 1.039,
+     "enemyAccuracyScale": 1.061,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 54,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w2_l07",
+     "regionId": "forest",
+     "index": 7,
+     "name": "Owl Hollow",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "fox",
+       "x": 980
+      },
+      {
+       "type": "fox_scout",
+       "x": 1210
+      },
+      {
+       "type": "fox",
+       "x": 1440
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 710
+      }
+     ],
+     "enemyHealthScale": 1.033,
+     "enemyThrowSpeedScale": 1.007,
+     "enemyReactionScale": 1.017,
+     "enemyAccuracyScale": 1.033,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 57,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w2_l08",
+     "regionId": "forest",
+     "index": 8,
+     "name": "Den Defenders",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "cub_big",
+       "x": 920
+      },
+      {
+       "type": "fox",
+       "x": 1140
+      },
+      {
+       "type": "fox",
+       "x": 1400
+      }
+     ],
+     "objects": [
+      {
+       "type": "fence",
+       "x": 720
+      },
+      {
+       "type": "snowman",
+       "x": 1540
+      }
+     ],
+     "enemyHealthScale": 1.056,
+     "enemyThrowSpeedScale": 1.018,
+     "enemyReactionScale": 0.994,
+     "enemyAccuracyScale": 1.006,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 59,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w2_l09",
+     "regionId": "forest",
+     "index": 9,
+     "name": "Moonlit Clearing",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "fox_scout",
+       "x": 940
+      },
+      {
+       "type": "fox",
+       "x": 1140
+      },
+      {
+       "type": "fox_scout",
+       "x": 1340
+      }
+     ],
+     "objects": [
+      {
+       "type": "stump",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 1.078,
+     "enemyThrowSpeedScale": 1.029,
+     "enemyReactionScale": 0.972,
+     "enemyAccuracyScale": 0.978,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 62,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w2_l10",
+     "regionId": "forest",
+     "index": 10,
+     "name": "Forest Showdown",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "fox",
+       "x": 920
+      },
+      {
+       "type": "fox_scout",
+       "x": 1100
+      },
+      {
+       "type": "fox",
+       "x": 1290
+      },
+      {
+       "type": "fox_scout",
+       "x": 1480
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowPile",
+       "x": 560
+      },
+      {
+       "type": "stump",
+       "x": 730
+      }
+     ],
+     "enemyHealthScale": 1.1,
+     "enemyThrowSpeedScale": 1.04,
+     "enemyReactionScale": 0.95,
+     "enemyAccuracyScale": 0.95,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 65,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w2_boss",
+     "regionId": "forest",
+     "index": 11,
+     "name": "Champion: Duchess Fern",
+     "background": "forest",
+     "worldWidth": 1640,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "boss_fox",
+       "x": 1240
+      }
+     ],
+     "objects": [
+      {
+       "type": "stump",
+       "x": 690
+      }
+     ],
+     "enemyHealthScale": 1.0,
+     "enemyThrowSpeedScale": 1.04,
+     "enemyReactionScale": 0.95,
+     "enemyAccuracyScale": 0.95,
+     "maxAttackers": 2,
+     "victory": "defeatChampion",
+     "objective": "Out-throw Duchess Fern!",
+     "coinReward": 105,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.42
+     },
+     "isChampion": true
+    }
+   ]
+  },
+  {
+   "id": "bay",
+   "name": "Penguin Bay",
+   "team": "Penguin Pals",
+   "championName": "Captain Waddle",
+   "description": "Penguins block, chill and throw from icy platforms.",
+   "background": "bay",
+   "levels": [
+    {
+     "id": "w3_l01",
+     "regionId": "bay",
+     "index": 1,
+     "name": "Slippy Shore",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "penguin",
+       "x": 1040
+      },
+      {
+       "type": "fox",
+       "x": 1360
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 710
+      }
+     ],
+     "enemyHealthScale": 0.9,
+     "enemyThrowSpeedScale": 0.94,
+     "enemyReactionScale": 1.1,
+     "enemyAccuracyScale": 1.1,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 55,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w3_l02",
+     "regionId": "bay",
+     "index": 2,
+     "name": "Igloo Row",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "penguin",
+       "x": 980
+      },
+      {
+       "type": "penguin",
+       "x": 1300
+      }
+     ],
+     "objects": [
+      {
+       "type": "igloo",
+       "x": 720
+      }
+     ],
+     "enemyHealthScale": 0.922,
+     "enemyThrowSpeedScale": 0.951,
+     "enemyReactionScale": 1.078,
+     "enemyAccuracyScale": 1.078,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 58,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w3_l03",
+     "regionId": "bay",
+     "index": 3,
+     "name": "Ice Platform",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "penguin",
+       "x": 960
+      },
+      {
+       "type": "penguin",
+       "x": 1300,
+       "elevation": 110
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowPile",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 0.944,
+     "enemyThrowSpeedScale": 0.962,
+     "enemyReactionScale": 1.056,
+     "enemyAccuracyScale": 1.056,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 62,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w3_l04",
+     "regionId": "bay",
+     "index": 4,
+     "name": "Chilly Welcome",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "penguin_chill",
+       "x": 980
+      },
+      {
+       "type": "penguin",
+       "x": 1320
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 0.967,
+     "enemyThrowSpeedScale": 0.973,
+     "enemyReactionScale": 1.033,
+     "enemyAccuracyScale": 1.033,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 65,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": false,
+     "unlocksSpecial": "icicleStorm"
+    },
+    {
+     "id": "w3_l05",
+     "regionId": "bay",
+     "index": 5,
+     "name": "Fish Market",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "penguin",
+       "x": 940
+      },
+      {
+       "type": "penguin_chill",
+       "x": 1170
+      },
+      {
+       "type": "penguin",
+       "x": 1420
+      }
+     ],
+     "objects": [
+      {
+       "type": "crate",
+       "x": 720
+      }
+     ],
+     "enemyHealthScale": 0.989,
+     "enemyThrowSpeedScale": 0.984,
+     "enemyReactionScale": 1.011,
+     "enemyAccuracyScale": 1.011,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 68,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w3_l06",
+     "regionId": "bay",
+     "index": 6,
+     "name": "High and Low",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "penguin",
+       "x": 940
+      },
+      {
+       "type": "penguin",
+       "x": 1200,
+       "elevation": 110
+      },
+      {
+       "type": "fox_scout",
+       "x": 1460
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 690
+      }
+     ],
+     "enemyHealthScale": 1.011,
+     "enemyThrowSpeedScale": 0.996,
+     "enemyReactionScale": 0.989,
+     "enemyAccuracyScale": 0.989,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 72,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w3_l07",
+     "regionId": "bay",
+     "index": 7,
+     "name": "Waddle Wall",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "penguin",
+       "x": 920
+      },
+      {
+       "type": "penguin",
+       "x": 1120
+      },
+      {
+       "type": "penguin",
+       "x": 1330
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 560
+      },
+      {
+       "type": "igloo",
+       "x": 730
+      }
+     ],
+     "enemyHealthScale": 1.033,
+     "enemyThrowSpeedScale": 1.007,
+     "enemyReactionScale": 0.967,
+     "enemyAccuracyScale": 0.967,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 75,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w3_l08",
+     "regionId": "bay",
+     "index": 8,
+     "name": "Lighthouse Point",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "penguin_chill",
+       "x": 960
+      },
+      {
+       "type": "penguin",
+       "x": 1210,
+       "elevation": 120
+      },
+      {
+       "type": "penguin_chill",
+       "x": 1480
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowPile",
+       "x": 700
+      },
+      {
+       "type": "snowman",
+       "x": 1600
+      }
+     ],
+     "enemyHealthScale": 1.056,
+     "enemyThrowSpeedScale": 1.018,
+     "enemyReactionScale": 0.944,
+     "enemyAccuracyScale": 0.944,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 78,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w3_l09",
+     "regionId": "bay",
+     "index": 9,
+     "name": "Iceberg Alley",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "penguin",
+       "x": 930
+      },
+      {
+       "type": "penguin_chill",
+       "x": 1130,
+       "elevation": 100
+      },
+      {
+       "type": "penguin",
+       "x": 1340
+      },
+      {
+       "type": "fox",
+       "x": 1540
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 1.078,
+     "enemyThrowSpeedScale": 1.029,
+     "enemyReactionScale": 0.922,
+     "enemyAccuracyScale": 0.922,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 82,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w3_l10",
+     "regionId": "bay",
+     "index": 10,
+     "name": "Bay Showdown",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "penguin",
+       "x": 920
+      },
+      {
+       "type": "penguin_chill",
+       "x": 1110
+      },
+      {
+       "type": "penguin",
+       "x": 1320,
+       "elevation": 110
+      },
+      {
+       "type": "penguin_chill",
+       "x": 1540
+      }
+     ],
+     "objects": [
+      {
+       "type": "igloo",
+       "x": 720
+      }
+     ],
+     "enemyHealthScale": 1.1,
+     "enemyThrowSpeedScale": 1.04,
+     "enemyReactionScale": 0.9,
+     "enemyAccuracyScale": 0.9,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 85,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w3_boss",
+     "regionId": "bay",
+     "index": 11,
+     "name": "Champion: Captain Waddle",
+     "background": "bay",
+     "worldWidth": 1720,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "boss_penguin",
+       "x": 1260
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 690
+      }
+     ],
+     "enemyHealthScale": 1.0,
+     "enemyThrowSpeedScale": 1.04,
+     "enemyReactionScale": 0.9,
+     "enemyAccuracyScale": 0.9,
+     "maxAttackers": 2,
+     "victory": "defeatChampion",
+     "objective": "Out-throw Captain Waddle!",
+     "coinReward": 125,
+     "stars": {
+      "healthFraction": 0.45,
+      "accuracy": 0.45
+     },
+     "isChampion": true
+    }
+   ]
+  },
+  {
+   "id": "castle",
+   "name": "Ice Castle",
+   "team": "Ice Goons",
+   "championName": "King Frostbeard",
+   "description": "The grand finale in a sparkling castle of ice.",
+   "background": "castle",
+   "levels": [
+    {
+     "id": "w4_l01",
+     "regionId": "castle",
+     "index": 1,
+     "name": "The Ice Gate",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "goon",
+       "x": 1080
+      },
+      {
+       "type": "penguin",
+       "x": 1400
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 710
+      }
+     ],
+     "enemyHealthScale": 0.9,
+     "enemyThrowSpeedScale": 0.94,
+     "enemyReactionScale": 1.05,
+     "enemyAccuracyScale": 1.0,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 75,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w4_l02",
+     "regionId": "castle",
+     "index": 2,
+     "name": "Frozen Courtyard",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "goon",
+       "x": 980
+      },
+      {
+       "type": "goon",
+       "x": 1340
+      }
+     ],
+     "objects": [
+      {
+       "type": "crate",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 0.922,
+     "enemyThrowSpeedScale": 0.951,
+     "enemyReactionScale": 1.028,
+     "enemyAccuracyScale": 0.983,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 80,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w4_l03",
+     "regionId": "castle",
+     "index": 3,
+     "name": "Tower Guards",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "goon",
+       "x": 960
+      },
+      {
+       "type": "goon",
+       "x": 1290,
+       "elevation": 120
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 720
+      }
+     ],
+     "enemyHealthScale": 0.944,
+     "enemyThrowSpeedScale": 0.962,
+     "enemyReactionScale": 1.006,
+     "enemyAccuracyScale": 0.967,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 85,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w4_l04",
+     "regionId": "castle",
+     "index": 4,
+     "name": "Royal Kitchen",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "goon",
+       "x": 960
+      },
+      {
+       "type": "penguin_chill",
+       "x": 1190
+      },
+      {
+       "type": "goon",
+       "x": 1440
+      }
+     ],
+     "objects": [
+      {
+       "type": "crate",
+       "x": 560
+      },
+      {
+       "type": "crate",
+       "x": 720
+      }
+     ],
+     "enemyHealthScale": 0.967,
+     "enemyThrowSpeedScale": 0.973,
+     "enemyReactionScale": 0.983,
+     "enemyAccuracyScale": 0.95,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 90,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w4_l05",
+     "regionId": "castle",
+     "index": 5,
+     "name": "Hall of Mirrors",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "goon",
+       "x": 940
+      },
+      {
+       "type": "fox_scout",
+       "x": 1150
+      },
+      {
+       "type": "goon",
+       "x": 1400
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 0.989,
+     "enemyThrowSpeedScale": 0.984,
+     "enemyReactionScale": 0.961,
+     "enemyAccuracyScale": 0.933,
+     "maxAttackers": 2,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 95,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w4_l06",
+     "regionId": "castle",
+     "index": 6,
+     "name": "Captain on Duty",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "goon",
+       "x": 960
+      },
+      {
+       "type": "goon_captain",
+       "x": 1300
+      }
+     ],
+     "objects": [
+      {
+       "type": "fence",
+       "x": 720
+      },
+      {
+       "type": "snowman",
+       "x": 1580
+      }
+     ],
+     "enemyHealthScale": 1.011,
+     "enemyThrowSpeedScale": 0.996,
+     "enemyReactionScale": 0.939,
+     "enemyAccuracyScale": 0.917,
+     "maxAttackers": 3,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 100,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w4_l07",
+     "regionId": "castle",
+     "index": 7,
+     "name": "Crystal Balcony",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "goon",
+       "x": 930
+      },
+      {
+       "type": "goon",
+       "x": 1160,
+       "elevation": 120
+      },
+      {
+       "type": "goon",
+       "x": 1440
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 1.033,
+     "enemyThrowSpeedScale": 1.007,
+     "enemyReactionScale": 0.917,
+     "enemyAccuracyScale": 0.9,
+     "maxAttackers": 3,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 105,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w4_l08",
+     "regionId": "castle",
+     "index": 8,
+     "name": "Winter Library",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "goon_captain",
+       "x": 960
+      },
+      {
+       "type": "penguin_chill",
+       "x": 1180
+      },
+      {
+       "type": "goon",
+       "x": 1440
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowPile",
+       "x": 560
+      },
+      {
+       "type": "iceBlock",
+       "x": 720
+      }
+     ],
+     "enemyHealthScale": 1.056,
+     "enemyThrowSpeedScale": 1.018,
+     "enemyReactionScale": 0.894,
+     "enemyAccuracyScale": 0.883,
+     "maxAttackers": 3,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 110,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w4_l09",
+     "regionId": "castle",
+     "index": 9,
+     "name": "Throne Stairs",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "goon",
+       "x": 920
+      },
+      {
+       "type": "goon_captain",
+       "x": 1130,
+       "elevation": 110
+      },
+      {
+       "type": "goon",
+       "x": 1330
+      },
+      {
+       "type": "fox",
+       "x": 1540
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 700
+      }
+     ],
+     "enemyHealthScale": 1.078,
+     "enemyThrowSpeedScale": 1.029,
+     "enemyReactionScale": 0.872,
+     "enemyAccuracyScale": 0.867,
+     "maxAttackers": 3,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 115,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w4_l10",
+     "regionId": "castle",
+     "index": 10,
+     "name": "Castle Showdown",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "goon",
+       "x": 920
+      },
+      {
+       "type": "goon",
+       "x": 1110
+      },
+      {
+       "type": "goon_captain",
+       "x": 1330,
+       "elevation": 110
+      },
+      {
+       "type": "goon",
+       "x": 1560
+      }
+     ],
+     "objects": [
+      {
+       "type": "snowPile",
+       "x": 560
+      },
+      {
+       "type": "iceBlock",
+       "x": 720
+      }
+     ],
+     "enemyHealthScale": 1.1,
+     "enemyThrowSpeedScale": 1.04,
+     "enemyReactionScale": 0.85,
+     "enemyAccuracyScale": 0.85,
+     "maxAttackers": 3,
+     "victory": "defeatAll",
+     "objective": "Bonk the other team!",
+     "coinReward": 120,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": false
+    },
+    {
+     "id": "w4_boss",
+     "regionId": "castle",
+     "index": 11,
+     "name": "Champion: King Frostbeard",
+     "background": "castle",
+     "worldWidth": 1760,
+     "playerStartX": 240,
+     "enemies": [
+      {
+       "type": "boss_goon",
+       "x": 1280
+      }
+     ],
+     "objects": [
+      {
+       "type": "iceBlock",
+       "x": 690
+      }
+     ],
+     "enemyHealthScale": 1.0,
+     "enemyThrowSpeedScale": 1.04,
+     "enemyReactionScale": 0.85,
+     "enemyAccuracyScale": 0.85,
+     "maxAttackers": 3,
+     "victory": "defeatChampion",
+     "objective": "Out-throw King Frostbeard!",
+     "coinReward": 160,
+     "stars": {
+      "healthFraction": 0.5,
+      "accuracy": 0.48
+     },
+     "isChampion": true
+    }
+   ]
+  }
+ ]
+}
