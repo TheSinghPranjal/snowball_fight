@@ -64,6 +64,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  shaders:
+    - shaders/water.frag
+
   assets:
     - assets/config/
     - assets/fonts/PatrickHand-OFL.txt

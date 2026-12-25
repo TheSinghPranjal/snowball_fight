@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,7 +27,11 @@ class BattleHud extends ConsumerWidget {
     final release = ref.watch(settingsProvider.select((s) => s.releaseToThrow));
     final simple = game.setup.simpleThrow;
     // TabletScale already enlarges tablets; this only fits phone sizes.
-    final k = (MediaQuery.sizeOf(context).shortestSide / 390).clamp(0.82, 1.05);
+    final size = MediaQuery.sizeOf(context);
+    final upright = size.height > size.width;
+    final k = upright
+        ? (size.width / 500).clamp(0.7, 0.96)
+        : math.min(size.shortestSide / 390, size.width / 670).clamp(0.82, 1.05);
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -66,18 +72,20 @@ class BattleHud extends ConsumerWidget {
                 ),
                 if (hud.phase == BattlePhase.intro) const Center(child: _Intro()),
                 if (hud.phase == BattlePhase.playing && hud.tutorial != TutorialStep.done)
-                  // On the empty snow between the controls, clear of the arc.
+                  // On the empty snow between the controls; it moves up while
+                  // the aim controls need that space.
                   Positioned(
-                    left: 276 * k,
-                    right: 152 * k,
-                    bottom: 0,
+                    left: upright ? 0 : (hud.aiming ? 226 : 276) * k,
+                    right: upright ? 0 : (hud.aiming ? 272 : 152) * k,
+                    top: upright ? 170 * k : (hud.aiming ? 52 * k : null),
+                    bottom: upright || hud.aiming ? null : 0,
                     child: Center(
                       child: _TutorialBubble(step: hud.tutorial, simple: simple, k: k),
                     ),
                   ),
                 if (hud.phase == BattlePhase.playing && hud.tutorial != TutorialStep.done)
                   Align(
-                    alignment: Alignment.topCenter,
+                    alignment: upright ? const Alignment(0, -0.74) : Alignment.topCenter,
                     child: SketchButton(
                       label: 'Skip lesson',
                       fontSize: 15,
@@ -89,7 +97,7 @@ class BattleHud extends ConsumerWidget {
                 if (hud.phase == BattlePhase.playing)
                   Align(
                     alignment: Alignment.bottomCenter,
-                    child: _Controls(game: game, hud: hud, simple: simple, k: k),
+                    child: _Controls(game: game, hud: hud, simple: simple, k: k, upright: upright),
                   ),
               ],
             ),
@@ -193,7 +201,10 @@ class _TeamStatus extends StatelessWidget {
 }
 
 class _Controls extends StatelessWidget {
-  const _Controls({required this.game, required this.hud, required this.simple, required this.k});
+  const _Controls({required this.game, required this.hud, required this.simple, required this.k, required this.upright});
+
+  /// Two rows on tall screens, one on wide ones.
+  final bool upright;
 
   final SnowballGame game;
   final HudState hud;
@@ -204,67 +215,132 @@ class _Controls extends StatelessWidget {
   Widget build(BuildContext context) {
     final hint = hud.tutorial;
     final aimHint = hint == TutorialStep.aim || hint == TutorialStep.throwIt;
-    return Row(
+    final walk = [
+      for (final d in [-1, 1])
+        HoldButton(
+          size: 62 * k,
+          label: d < 0 ? 'Walk left' : 'Walk right',
+          icon: 'ui/arrow',
+          flip: d < 0,
+          highlight: hint == TutorialStep.move,
+          onChanged: (down) => game.setMove(down ? d : 0),
+        ),
+    ];
+    final dodge = [
+      for (final d in [-1, 1])
+        CooldownButton(
+          size: 54 * k,
+          label: '${hud.hopDirection == d ? 'Hop' : 'Dodge'} ${d < 0 ? 'left' : 'right'}',
+          icon: 'ui/dodge',
+          text: hud.hopDirection == d ? 'HOP' : null,
+          flip: d < 0,
+          color: hud.hopDirection == d ? Palette.mint : Palette.lavender,
+          cooldown: hud.dodgeCooldown,
+          highlight: hint == TutorialStep.dodge || hud.hopDirection == d,
+          onPressed: () => game.dodge(d),
+        ),
+    ];
+    // Aim controls take the place of the item tray while aiming.
+    final middle = hud.aiming
+        ? [_AimPanel(game: game, hud: hud, k: k, highlight: hint == TutorialStep.adjust)]
+        : [
+            for (final item in hud.items)
+              CooldownButton(
+                size: 50 * k,
+                label: '${ItemCatalog.byId(item.id)!.name}, ${item.quantity} left',
+                icon: 'items/${item.id}',
+                color: item.active ? Palette.sunshine : Palette.snow,
+                cooldown: item.cooldown,
+                count: item.quantity,
+                highlight: item.active,
+                onPressed: item.quantity > 0 ? () => game.useItem(item.id) : null,
+              ),
+          ];
+    final fire = [
+      if (hud.aiming)
+        CooldownButton(
+          size: 48 * k,
+          label: 'Cancel aim',
+          text: 'Stop',
+          color: Palette.snow,
+          onPressed: game.cancelAim,
+        ),
+      CooldownButton(
+        size: 80 * k,
+        label: hud.aiming || simple ? 'Throw' : 'Aim',
+        text: hud.aiming || simple ? 'THROW' : 'AIM',
+        icon: hud.aiming || simple ? 'ui/throw' : 'ui/aim',
+        color: hud.aiming || simple ? Palette.coral : Palette.sunshine,
+        highlight: aimHint,
+        onPressed: !hud.canThrow
+            ? null
+            : simple
+            ? game.throwAtNearest
+            : hud.aiming
+            ? game.throwSnowball
+            : game.beginAim,
+      ),
+    ];
+    Widget row(List<Widget> children) => Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       spacing: 8 * k,
+      children: children,
+    );
+    if (upright) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 14 * k,
+        children: [
+          row([...dodge, const Spacer(), ...middle]),
+          row([...walk, const Spacer(), ...fire]),
+        ],
+      );
+    }
+    return row([
+      ...walk,
+      SizedBox(width: 2 * k),
+      ...dodge,
+      const Spacer(),
+      ...middle,
+      SizedBox(width: 2 * k),
+      ...fire,
+    ]);
+  }
+}
+
+/// Power and height of the throw, on buttons a child can see and hold.
+class _AimPanel extends StatelessWidget {
+  const _AimPanel({required this.game, required this.hud, required this.k, required this.highlight});
+
+  final SnowballGame game;
+  final HudState hud;
+  final double k;
+  final bool highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget line(String name, String less, String more, double value, Color color, ValueChanged<int> hold) => Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 5 * k,
       children: [
-        for (final d in [-1, 1])
-          HoldButton(
-            size: 62 * k,
-            label: d < 0 ? 'Walk left' : 'Walk right',
-            icon: 'ui/arrow',
-            flip: d < 0,
-            highlight: hint == TutorialStep.move,
-            onChanged: (down) => game.setMove(down ? d : 0),
+        HoldButton(size: 39 * k, label: less, text: '-', highlight: highlight, onChanged: (down) => hold(down ? -1 : 0)),
+        SizedBox(
+          width: 84 * k,
+          child: Semantics(
+            label: '$name ${(value * 100).round()} percent',
+            excludeSemantics: true,
+            child: SketchBar(value: value, color: color, height: 26 * k, label: name),
           ),
-        SizedBox(width: 2 * k),
-        for (final d in [-1, 1])
-          CooldownButton(
-            size: 54 * k,
-            label: d < 0 ? 'Dodge left' : 'Dodge right',
-            icon: 'ui/dodge',
-            flip: d < 0,
-            color: Palette.lavender,
-            cooldown: hud.dodgeCooldown,
-            highlight: hint == TutorialStep.dodge,
-            onPressed: () => game.dodge(d),
-          ),
-        const Spacer(),
-        for (final item in hud.items)
-          CooldownButton(
-            size: 50 * k,
-            label: '${ItemCatalog.byId(item.id)!.name}, ${item.quantity} left',
-            icon: 'items/${item.id}',
-            color: item.active ? Palette.sunshine : Palette.snow,
-            cooldown: item.cooldown,
-            count: item.quantity,
-            highlight: item.active,
-            onPressed: item.quantity > 0 ? () => game.useItem(item.id) : null,
-          ),
-        SizedBox(width: 2 * k),
-        if (hud.aiming)
-          CooldownButton(
-            size: 48 * k,
-            label: 'Cancel aim',
-            text: 'Stop',
-            color: Palette.snow,
-            onPressed: game.cancelAim,
-          ),
-        CooldownButton(
-          size: 80 * k,
-          label: hud.aiming || simple ? 'Throw' : 'Aim',
-          text: hud.aiming || simple ? 'THROW' : 'AIM',
-          icon: hud.aiming || simple ? 'ui/throw' : 'ui/aim',
-          color: hud.aiming || simple ? Palette.coral : Palette.sunshine,
-          highlight: aimHint,
-          onPressed: !hud.canThrow
-              ? null
-              : simple
-              ? game.throwAtNearest
-              : hud.aiming
-              ? game.throwSnowball
-              : game.beginAim,
         ),
+        HoldButton(size: 39 * k, label: more, text: '+', highlight: highlight, onChanged: (down) => hold(down ? 1 : 0)),
+      ],
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 5 * k,
+      children: [
+        line('Power', 'Less power', 'More power', hud.aimPower, Palette.coral, game.holdPower),
+        line('Angle', 'Lower angle', 'Higher angle', hud.aimAngle, Palette.sky, game.holdAngle),
       ],
     );
   }
@@ -300,7 +376,7 @@ class _TutorialBubble extends StatelessWidget {
       TutorialStep.move => ('ui/arrow', 'Hold an arrow to walk!'),
       _ when simple && step != TutorialStep.dodge => ('ui/throw', 'Now tap the other team to throw!'),
       TutorialStep.aim => ('ui/aim', 'Tap AIM to make a snowball!'),
-      TutorialStep.adjust => ('ui/aim', 'Drag right for power, and up to go higher!'),
+      TutorialStep.adjust => ('ui/aim', 'Use + and - to throw farther or higher!'),
       TutorialStep.throwIt => ('ui/throw', 'Point the target at them, then tap THROW!'),
       TutorialStep.dodge || TutorialStep.done => ('ui/dodge', 'Nice hit! Now DODGE away from the red spot!'),
     };

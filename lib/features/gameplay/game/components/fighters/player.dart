@@ -29,6 +29,12 @@ class Player extends Fighter {
   double _reload = 0;
   double _releaseIn = -1;
   double _dodgeTime = 0;
+  double _dodgeSpeed = 0;
+  bool _hopping = false;
+
+  /// Held aim buttons: -1, 0 or 1.
+  int powerInput = 0;
+  int angleInput = 0;
   int _dodgeDirection = 0;
   double dodgeCooldown = 0;
   double _chill = 0;
@@ -55,12 +61,41 @@ class Player extends Fighter {
 
   void setMove(int direction) => _moveInput = direction.sign;
 
+  @override
+  double get heightAboveGround => math.max(0, GameConstants.groundY - y);
+
+  double? _hopTarget(int direction) => game.battle.movement.hopTarget(
+    x: x,
+    direction: direction,
+    halfWidth: halfWidth,
+    minX: game.battle.playerMinX,
+    maxX: game.battle.playerMaxX,
+    maxHeight: GameConstants.hopHeight,
+    reach: GameConstants.hopReach,
+  );
+
+  /// The direction in which low cover blocks the way and can be hopped, or 0.
+  int get hopDirection => isDodging
+      ? 0
+      : _hopTarget(1) != null
+      ? 1
+      : _hopTarget(-1) != null
+      ? -1
+      : 0;
+
   bool dodge(int direction) {
     if (dodgeCooldown > 0 || isDefeated || _stumble > 0) return false;
     aiming = false;
     _releaseIn = -1;
     _dodgeDirection = direction;
-    _dodgeTime = GameConstants.dodgeDuration;
+    final hop = _hopTarget(direction);
+    _hopping = hop != null;
+    _dodgeTime = _hopping
+        ? GameConstants.hopDuration
+        : GameConstants.dodgeDuration;
+    _dodgeSpeed =
+        (hop == null ? GameConstants.dodgeDistance : (hop - x).abs()) /
+        _dodgeTime;
     dodgeCooldown = GameConstants.dodgeCooldown;
     playOnce(
       direction == facing ? FighterAnim.dodgeForward : FighterAnim.dodgeBack,
@@ -73,6 +108,8 @@ class Player extends Fighter {
   bool beginAim() {
     if (aiming || !canThrow || isDodging) return false;
     aiming = true;
+    powerInput = 0;
+    angleInput = 0;
     facing = 1;
     playOnce(FighterAnim.prepare);
     game.callbacks.audio.play(Sfx.prepare, volume: 0.6);
@@ -82,12 +119,14 @@ class Player extends Fighter {
   void cancelAim() => aiming = false;
 
   /// Relative drag: right is stronger, up is higher.
-  void adjustAim(double dx, double dy) {
+  void adjustAim(double dx, double dy) => nudgeAim(dx * 2.1, -dy * 0.24);
+
+  void nudgeAim(double power, double degrees) {
     if (!aiming) return;
-    aimPower = (aimPower + dx * 2.1)
+    aimPower = (aimPower + power)
         .clamp(GameConstants.minThrowPower, GameConstants.maxThrowPower)
         .toDouble();
-    aimAngle = (aimAngle - dy * 0.24)
+    aimAngle = (aimAngle + degrees)
         .clamp(GameConstants.minThrowAngle, GameConstants.maxThrowAngle)
         .toDouble();
   }
@@ -141,6 +180,12 @@ class Player extends Fighter {
         game.battle.combat.playerThrow(handPosition, aimVelocity);
       }
     }
+    if (aiming && (powerInput != 0 || angleInput != 0)) {
+      nudgeAim(
+        powerInput * GameConstants.aimPowerRate * dt,
+        angleInput * GameConstants.aimAngleRate * dt,
+      );
+    }
     _move(dt);
     advanceAnimation(dt);
   }
@@ -148,10 +193,7 @@ class Player extends Fighter {
   void _move(double dt) {
     if (isDodging) {
       _dodgeTime -= dt;
-      velocityX =
-          _dodgeDirection *
-          GameConstants.dodgeDistance /
-          GameConstants.dodgeDuration;
+      velocityX = _dodgeDirection * _dodgeSpeed;
       if (_dodgeTime <= 0) velocityX *= 0.3;
     } else {
       final locked = isDefeated || _stumble > 0 || !game.battle.isPlaying;
@@ -177,7 +219,17 @@ class Player extends Fighter {
       halfWidth: halfWidth,
       minX: game.battle.playerMinX,
       maxX: game.battle.playerMaxX,
+      elevation: _hopping ? GameConstants.hopHeight : 0,
     );
+    if (_hopping) {
+      final done = 1 - math.max(0, _dodgeTime) / GameConstants.hopDuration;
+      y = GameConstants.groundY - math.sin(done * math.pi) * 165;
+      if (_dodgeTime <= 0) {
+        _hopping = false;
+        y = GameConstants.groundY;
+        game.battle.particles.puff(x, y, count: 9, power: 0.7);
+      }
+    }
     if ((x - from).abs() < 0.01 && velocityX.abs() > 1) velocityX = 0;
 
     if (!game.battle.isPlaying) return;

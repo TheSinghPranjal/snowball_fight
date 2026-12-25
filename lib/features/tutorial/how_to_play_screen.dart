@@ -28,10 +28,10 @@ class _HowToPlayScreenState extends ConsumerState<HowToPlayScreen> {
       if (simple)
         ('Throw', 'Tap an opponent and your snowball flies to them!', FighterAnim.throwing, 'ui/throw')
       else ...[
-        ('Aim', 'Tap AIM. Drag right for more power, and up to throw higher.', FighterAnim.aim, 'ui/aim'),
+        ('Aim', 'Tap AIM. Hold + or - to change power and angle, or just drag.', FighterAnim.aim, 'ui/aim'),
         ('Throw', 'The dots show where your snowball will fly. Tap THROW!', FighterAnim.throwing, 'ui/throw'),
       ],
-      ('Dodge', 'A red spot shows where a snowball will land. Dodge away from it!', FighterAnim.dodgeBack, 'ui/dodge'),
+      ('Dodge', 'A red spot shows where a snowball will land. Dodge away from it, or hop over things!', FighterAnim.dodgeBack, 'ui/dodge'),
       ('Magic', 'Hits and dodges fill your magic. Tap a glowing picture to use it!', FighterAnim.special, 'ui/aurora'),
       ('Stars', 'Win, stay healthy and throw well to earn three stars!', FighterAnim.celebrate, 'ui/star'),
     ];

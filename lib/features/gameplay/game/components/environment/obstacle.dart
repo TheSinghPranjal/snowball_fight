@@ -8,6 +8,7 @@ import '../../../../../app/constants/game_constants.dart';
 import '../../../domain/entities/level_config.dart';
 import '../../game_assets.dart';
 import '../../snowball_game.dart';
+import '../../world/atmosphere.dart';
 
 /// Solid scenery: blocks walking, and gives cover from snowballs.
 class Obstacle extends PositionComponent
@@ -33,6 +34,7 @@ class Obstacle extends PositionComponent
 
   final ObstacleType type;
   final Paint _paint = Paint()..filterQuality = FilterQuality.medium;
+  static final SoftBrush _shade = SoftBrush();
   double _wobble = 0;
   int _hits = 0;
   bool _gone = false;
@@ -67,6 +69,28 @@ class Obstacle extends PositionComponent
   @override
   void render(Canvas canvas) {
     final image = game.images.fromCache(GameAssets.obstacle(type));
+    final soft = game.images.fromCache(GameAssets.soft);
+    _shade
+      ..draw(
+        canvas,
+        soft,
+        Rect.fromCenter(
+          center: Offset(width / 2 - 16, height + 2),
+          width: width * 1.75,
+          height: 46,
+        ),
+        const Color(0x80284268),
+      )
+      ..draw(
+        canvas,
+        soft,
+        Rect.fromCenter(
+          center: Offset(width / 2, height + 1),
+          width: width * 1.3,
+          height: 18,
+        ),
+        const Color(0xA61E3254),
+      );
     canvas.save();
     if (_wobble > 0) {
       canvas

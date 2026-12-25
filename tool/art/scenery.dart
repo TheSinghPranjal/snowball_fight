@@ -195,7 +195,8 @@ Future<void> renderMid(Mood m) => render('environments/${m.id}_mid', (_w * midSc
   void hill(double cx, double half, double h) => s.shape(
     Path()..moveTo(cx - half, base + 20)..cubicTo(cx - half * .5, base - h * 1.33, cx + half * .5, base - h * 1.33, cx + half, base + 20)..close(),
     mix(m.ground, m.shadow, .45), shade: 8, line: 2);
-  for (var i = 0; i < 8; i++) {
+  // The lagoon keeps open water here; nature_art.py adds its islands.
+  for (var i = 0; i < 8 && m.id != 'bay'; i++) {
     hill(i * _w / 7 + s.j(60), 260, 60 + s.rnd.nextDouble() * 40);
   }
   switch (m.id) {
@@ -247,11 +248,6 @@ Future<void> renderMid(Mood m) => render('environments/${m.id}_mid', (_w * midSc
         s.canvas.drawCircle(Offset(x, base - 28), 2, Paint()..color = coral);
       }
     case 'bay':
-      s.shape(blob([const Offset(-40, base - 26), const Offset(600, base - 44), const Offset(1300, base - 30), const Offset(2000, base - 46), const Offset(2460, base - 28), const Offset(2460, base + 30), const Offset(-40, base + 30)]), const Color(0xFFA9DBF3), shade: 6);
-      for (var i = 0; i < 40; i++) {
-        final x = s.rnd.nextDouble() * _w, y = base - 26 + s.rnd.nextDouble() * 20;
-        s.stroke([Offset(x, y), Offset(x + 30 + s.rnd.nextDouble() * 50, y - 2)], width: 2, color: const Color(0xFFE9F8FF));
-      }
       for (final (x, w) in SceneryLayout.igloos) {
         _igloo(s, x, w, base - 12);
       }
@@ -262,9 +258,6 @@ Future<void> renderMid(Mood m) => render('environments/${m.id}_mid', (_w * midSc
       }
       s.shape(rrect(620, base - 240, 40, 34, 5), const Color(0xFFFFE9A6));
       s.shape(poly([const Offset(610, base - 238), const Offset(640, base - 272), const Offset(670, base - 238)]), const Color(0xFF7FB6E6));
-      for (final x in [1130.0, 1700.0, 2250.0]) {
-        _pine(s, x, base - 14, 150, m.pine);
-      }
     case 'castle':
       const wall = Color(0xFFD9E6FA), roof = Color(0xFFA993E6);
       for (final x in [120.0, 380.0, 2050.0, 2310.0]) {

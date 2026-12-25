@@ -32,6 +32,46 @@ class MovementSystem {
     return x.clamp(minX, maxX).toDouble();
   }
 
+  /// Where a hop over low cover would land, or null when there is nothing to
+  /// hop over or no room beyond it.
+  double? hopTarget({
+    required double x,
+    required int direction,
+    required double halfWidth,
+    required double minX,
+    required double maxX,
+    required double maxHeight,
+    required double reach,
+  }) {
+    for (final o in _obstacles) {
+      if (!o.isSolid || o.height > maxHeight) continue;
+      final gap = direction > 0
+          ? o.left - (x + halfWidth)
+          : (x - halfWidth) - o.right;
+      if (gap < -1 || gap > reach) continue;
+      double beyond(Obstacle b) => direction > 0
+          ? b.right + halfWidth + 6
+          : b.left - halfWidth - 6;
+      // Cover standing too close together to land between is cleared in one go.
+      var land = beyond(o);
+      Obstacle? next;
+      do {
+        next = _obstacles
+            .where(
+              (b) =>
+                  b.isSolid &&
+                  b.height <= maxHeight &&
+                  land + halfWidth > b.left &&
+                  land - halfWidth < b.right,
+            )
+            .firstOrNull;
+        if (next != null) land = beyond(next);
+      } while (next != null);
+      if (land >= minX && land <= maxX) return land;
+    }
+    return null;
+  }
+
   bool isInsideSolid(double x, double y) {
     for (final o in _obstacles) {
       if (o.isSolid && x > o.left && x < o.right && y > o.top) return true;

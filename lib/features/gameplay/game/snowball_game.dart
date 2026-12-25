@@ -98,6 +98,21 @@ class SnowballGame extends FlameGame<BattleWorld> with HasCollisionDetection {
         20,
       ),
       aiming: p.aiming,
+      aimPower: p.aiming
+          ? HudState.round(
+              (p.aimPower - GameConstants.minThrowPower) /
+                  (GameConstants.maxThrowPower - GameConstants.minThrowPower),
+              40,
+            )
+          : 0,
+      aimAngle: p.aiming
+          ? HudState.round(
+              (p.aimAngle - GameConstants.minThrowAngle) /
+                  (GameConstants.maxThrowAngle - GameConstants.minThrowAngle),
+              40,
+            )
+          : 0,
+      hopDirection: battle.isPlaying ? p.hopDirection : 0,
       canThrow: p.canThrow,
       items: battle.inventory.hud,
       chilled: p.isChilled,
@@ -131,6 +146,24 @@ class SnowballGame extends FlameGame<BattleWorld> with HasCollisionDetection {
     if (!_ready || !battle.player.aiming) return;
     battle.player.adjustAim(dx, dy);
     battle.tutorial.onAdjust(dx.abs() + dy.abs());
+  }
+
+  /// Held + and - buttons. Each press moves at least one visible step, so
+  /// quick taps give fine control.
+  void holdPower(int direction) {
+    if (isLoaded && battle.isLoaded) battle.player.powerInput = direction;
+    if (direction != 0) _nudge(direction * 14.0, 0);
+  }
+
+  void holdAngle(int direction) {
+    if (isLoaded && battle.isLoaded) battle.player.angleInput = direction;
+    if (direction != 0) _nudge(0, direction * 1.0);
+  }
+
+  void _nudge(double power, double degrees) {
+    if (!_ready || !battle.player.aiming) return;
+    battle.player.nudgeAim(power, degrees);
+    battle.tutorial.onAdjust(21);
   }
 
   void throwSnowball() {

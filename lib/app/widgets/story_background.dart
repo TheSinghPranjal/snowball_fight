@@ -62,6 +62,22 @@ class _StoryBackgroundState extends State<StoryBackground>
               children: [
                 _image(GameAssets.sky(widget.region), BoxFit.cover),
                 layer(GameAssets.far(widget.region), 130, 360, 0),
+                if (widget.region == 'bay')
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 170 * k,
+                    height: 88 * k,
+                    child: const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFFA6E6E4), Color(0xFF55B4CF)],
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -103,6 +119,7 @@ class _StoryBackgroundState extends State<StoryBackground>
   Widget _image(String asset, BoxFit fit) => Image.asset(
     'assets/images/$asset',
     fit: fit,
+    alignment: fit == BoxFit.cover ? const Alignment(0.76, 0) : Alignment.center,
     filterQuality: FilterQuality.medium,
     excludeFromSemantics: true,
   );

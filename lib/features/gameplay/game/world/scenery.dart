@@ -12,6 +12,18 @@ import 'scenery_layout.dart';
 class SkyBackdrop extends Component with HasGameReference<SnowballGame> {
   SkyBackdrop(this.region);
 
+  /// Where the sun is painted, as a share of the picture.
+  static const double sunX = 1060 / 1280;
+  static const double sunY = 130 / 720;
+
+  /// The part of the sky that fills a screen of this shape. It is cropped,
+  /// never stretched, and narrow screens keep the sun in view.
+  static Rect crop(Image sky, double width, double height) {
+    final fit = math.min(sky.width / width, sky.height / height);
+    final w = width * fit;
+    return Rect.fromLTWH((sky.width - w) * 0.88, 0, w, height * fit);
+  }
+
   final String region;
   final Paint _paint = Paint()..filterQuality = FilterQuality.low;
   final Paint _bird = Paint()
@@ -30,7 +42,7 @@ class SkyBackdrop extends Component with HasGameReference<SnowballGame> {
     final sky = game.images.fromCache(GameAssets.sky(region));
     canvas.drawImageRect(
       sky,
-      Rect.fromLTWH(0, 0, sky.width.toDouble(), sky.height.toDouble()),
+      crop(sky, view.x, view.y),
       Rect.fromLTWH(0, 0, view.x, view.y),
       _paint,
     );

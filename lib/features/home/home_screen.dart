@@ -59,6 +59,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         );
 
+    // Upright tablets have the whole sky free for a big title.
+    final screen = MediaQuery.sizeOf(context);
+    final upright = screen.height > screen.width;
+
     return Scaffold(
       body: StoryBackground(
         child: SafeArea(
@@ -80,6 +84,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ],
               ),
+              if (upright)
+                const Padding(
+                  padding: EdgeInsets.only(top: 90),
+                  child: FittedBox(child: GameLogo(size: 58)),
+                ),
               Expanded(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -89,6 +98,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       side('Shop', 'ui/shop', Routes.itemShop, Palette.coral),
                       side('My Bag', 'ui/bag', Routes.inventory, Palette.lavender),
                     ]),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
@@ -96,7 +106,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const GameLogo(size: 44),
+                            if (!upright) const GameLogo(size: 44),
                             FighterView(
                               id: save.heroId,
                               size: 178,
@@ -137,6 +147,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                     ),
+                    const SizedBox(width: 10),
                     _SideColumn([
                       side('Daily Gift', 'ui/gift', Routes.daily, Palette.sunshine, badge: progress.canClaimDaily),
                       side('Missions', 'ui/scroll', Routes.missions, Palette.icyBlue, badge: missionReady),

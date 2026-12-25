@@ -69,7 +69,7 @@ BAY = [
     ("Chilly Welcome", [e("penguin_chill", 980), e("penguin", 1320)], [o("iceBlock", 700)]),
     ("Fish Market", [e("penguin", 940), e("penguin_chill", 1170), e("penguin", 1420)], [o("crate", 720)]),
     ("High and Low", [e("penguin", 940), e("penguin", 1200, 110), e("fox_scout", 1460)], [o("iceBlock", 690)]),
-    ("Waddle Wall", [e("penguin", 920), e("penguin", 1120), e("penguin", 1330)], [o("iceBlock", 560), o("igloo", 730)]),
+    ("Waddle Wall", [e("penguin", 920), e("penguin", 1120), e("penguin", 1330)], [o("iceBlock", 490), o("igloo", 730)]),
     ("Lighthouse Point", [e("penguin_chill", 960), e("penguin", 1210, 120), e("penguin_chill", 1480)], [o("snowPile", 700), o("snowman", 1600)]),
     ("Iceberg Alley", [e("penguin", 930), e("penguin_chill", 1130, 100), e("penguin", 1340), e("fox", 1540)], [o("iceBlock", 700)]),
     ("Bay Showdown", [e("penguin", 920), e("penguin_chill", 1110), e("penguin", 1320, 110), e("penguin_chill", 1540)], [o("igloo", 720)]),

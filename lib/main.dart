@@ -6,10 +6,8 @@ import 'app/bootstrap.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.landscapeLeft,
-    DeviceOrientation.landscapeRight,
-  ]);
+  // Info.plist and AndroidManifest hold the orientation rules: phones play
+  // sideways, and iPads fill the screen whichever way they are held.
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   _registerLicences();
   runApp(const Bootstrap());

@@ -8,6 +8,7 @@ import '../../../../../app/constants/game_constants.dart';
 import '../../animation/fighter_anim.dart';
 import '../../game_assets.dart';
 import '../../snowball_game.dart';
+import '../../world/atmosphere.dart';
 import '../projectiles/snowball.dart';
 
 /// Shared body for Pip and every opponent: health, animation and hitbox.
@@ -47,12 +48,13 @@ abstract class Fighter extends PositionComponent
   double _flash = 0;
 
   final Paint _paint = Paint()..filterQuality = FilterQuality.medium;
-  static final Paint _shadow = Paint()..color = const Color(0x33354B66);
+  static final SoftBrush _shade = SoftBrush();
   late final Image _sheet = game.images.fromCache(GameAssets.fighter(spriteId));
 
   bool get isDefeated => health <= 0;
   bool get canBeHit => !isDefeated;
   double get healthFraction => (health / maxHealth).clamp(0, 1).toDouble();
+  double get heightAboveGround => 0;
   double get halfWidth => width / 2;
   FighterAnim get anim => _anim;
 
@@ -107,14 +109,32 @@ abstract class Fighter extends PositionComponent
   @override
   void render(Canvas canvas) {
     final feetX = width / 2;
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(feetX, height + 2),
-        width: width * 1.15,
-        height: 18 * bodyScale,
-      ),
-      _shadow,
-    );
+    // A wide soft shadow cast away from the sun, and a dark contact under
+    // the feet that fades as they leave the ground.
+    final soft = game.images.fromCache(GameAssets.soft);
+    final air = (heightAboveGround / 125).clamp(0.0, 1.0);
+    final floor = height + 2 + heightAboveGround;
+    _shade
+      ..draw(
+        canvas,
+        soft,
+        Rect.fromCenter(
+          center: Offset(feetX - 12 * bodyScale, floor + 3),
+          width: width * (1.9 - air * 0.6),
+          height: 34 * bodyScale,
+        ),
+        Color.fromRGBO(40, 66, 104, 0.52 - air * 0.25),
+      )
+      ..draw(
+        canvas,
+        soft,
+        Rect.fromCenter(
+          center: Offset(feetX, floor),
+          width: width * 1.05,
+          height: 15 * bodyScale,
+        ),
+        Color.fromRGBO(30, 50, 84, 0.6 * (1 - air)),
+      );
     const c = FighterSheet.cell;
     final f = _frame;
     final s = FighterSheet.worldScale * bodyScale;

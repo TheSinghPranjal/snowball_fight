@@ -10,6 +10,13 @@ abstract final class SceneryLayout {
   static const double groundTop = 510;
   static const double groundHeight = 260;
 
+  /// Horizon of the bay's lagoon, and the near bank on tall screens.
+  static const double lagoonTop = 443;
+  static const double shoreTop = 738;
+
+  /// Rocks along the lagoon, in middle-layer coordinates.
+  static const lagoonRocks = [505.0, 785.0, 1110.0, 1285.0, 1610.0, 1815.0, 2165.0];
+
   /// Cottages on the village middle layer: left edge, width, wall height.
   static const cottages = [
     (180.0, 190.0, 120.0),
@@ -33,6 +40,7 @@ abstract final class SceneryLayout {
         (x + w * 0.76, midHeight - h * 0.55),
       ],
     ],
+    'bay': const [(640, midHeight - 237)],
     'castle': const [
       (820, 232),
       (1060, 205),

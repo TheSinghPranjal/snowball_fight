@@ -12,6 +12,10 @@ class CameraRig extends Component {
   /// Passed in, because the first resize arrives before anything is mounted.
   final SnowballGame game;
 
+  /// Lowest world height on screen. Tall screens split their extra height
+  /// between sky above and shore below, so controls never cover the fight.
+  double bottom = GameConstants.virtualHeight;
+
   double _x = 0;
   bool _snapped = false;
 
@@ -24,8 +28,14 @@ class CameraRig extends Component {
       ..anchor = Anchor.bottomLeft
       ..zoom = math.min(
         view.y / GameConstants.virtualHeight,
-        view.x / GameConstants.minVisibleWidth,
+        view.x /
+            (view.x < view.y
+                ? GameConstants.minUprightWidth
+                : GameConstants.minVisibleWidth),
       );
+    final extra =
+        view.y / game.camera.viewfinder.zoom - GameConstants.virtualHeight;
+    bottom = GameConstants.virtualHeight + math.min(extra * 0.4, 440);
     _snapped = false;
   }
 
@@ -52,7 +62,7 @@ class CameraRig extends Component {
         focus = (battle.player.x + nearest) / 2 + 60;
       }
       // The player always stays on screen.
-      final playerLimit = battle.player.x - 90;
+      final playerLimit = battle.player.x - (battle.player.aiming ? 50 : 90);
       target = math
           .min(focus - visible / 2, playerLimit)
           .clamp(0, worldWidth - visible)
@@ -60,6 +70,6 @@ class CameraRig extends Component {
     }
     _x = _snapped ? _x + (target - _x) * (1 - math.exp(-3.5 * dt)) : target;
     _snapped = true;
-    game.camera.viewfinder.position = Vector2(_x, GameConstants.virtualHeight);
+    game.camera.viewfinder.position = Vector2(_x, bottom);
   }
 }

@@ -7,6 +7,9 @@ abstract final class GameConstants {
 
   /// The camera never shows fewer horizontal units than this (matters on 4:3).
   static const double minVisibleWidth = 1440;
+
+  /// Upright tablets show less at once, so the fighters stay a good size.
+  static const double minUprightWidth = 1180;
   static const double groundY = 540;
 
   /// Physics runs at a fixed step so results do not depend on the frame rate.
@@ -27,8 +30,17 @@ abstract final class GameConstants {
   static const double dodgeDuration = 0.32;
   static const double dodgeCooldown = 1.8;
 
+  /// Dodging next to cover up to this height hops over it instead of stopping.
+  static const double hopHeight = 130;
+  static const double hopReach = 60;
+  static const double hopDuration = 0.5;
+
+  /// How fast the held + and - buttons change the aim, per second.
+  static const double aimPowerRate = 420;
+  static const double aimAngleRate = 30;
+
   static const double minThrowPower = 380;
-  static const double maxThrowPower = 1150;
+  static const double maxThrowPower = 1300;
   static const double minThrowAngle = 12;
   static const double maxThrowAngle = 78;
 

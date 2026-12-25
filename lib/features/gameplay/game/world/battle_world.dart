@@ -29,6 +29,7 @@ import '../systems/inventory_system.dart';
 import '../systems/movement_system.dart';
 import '../systems/projectile_system.dart';
 import '../systems/tutorial_system.dart';
+import 'atmosphere.dart';
 import 'scenery.dart';
 import 'scenery_layout.dart';
 
@@ -87,7 +88,7 @@ class BattleWorld extends World {
     );
     _addEnemies(level);
     playerMaxX =
-        enemies.map((e) => e.minX - e.halfWidth).reduce(math.min) - 60;
+        enemies.map((e) => e.minX - e.halfWidth).reduce(math.min) - 10;
     addAll([player, GroundMarkers(), aimGuide, particles, OffscreenHints()]);
     projectiles.prewarm();
   }
@@ -105,15 +106,19 @@ class BattleWorld extends World {
       height: SceneryLayout.midHeight,
       priority: -8,
     );
+    final far = ParallaxLayer(
+      asset: GameAssets.far(region),
+      depth: 0.65,
+      top: SceneryLayout.farTop,
+      height: SceneryLayout.farHeight,
+      priority: -10,
+    );
+    final width = setup.level.worldWidth;
     addAll([
-      ParallaxLayer(
-        asset: GameAssets.far(region),
-        depth: 0.65,
-        top: SceneryLayout.farTop,
-        height: SceneryLayout.farHeight,
-        priority: -9,
-      ),
+      far,
+      if (region == 'bay') Water.lagoon(region, far, mid),
       mid,
+      MistAndSpray(region, mid),
       WindowGlow(region, mid),
       ParallaxLayer(
         asset: GameAssets.ground(region),
@@ -122,9 +127,18 @@ class BattleWorld extends World {
         height: SceneryLayout.groundHeight,
         priority: -6,
       ),
+      Water.nearShore(region, far, mid),
+      for (final (i, x) in [90.0, 420.0, 930.0, width - 420, width - 60].indexed)
+        ShoreRock(
+          x: x,
+          asset: GameAssets.rocks[region == 'bay' ? i % 2 : 0],
+          scale: 0.7 + (i * 2 % 3) * 0.22,
+        ),
+      SunHaze(),
+      for (final x in [165.0, 960.0, width - 190]) Lantern(x),
       SwayingTree(region: region, x: 40, scale: 1.05),
       SwayingTree(region: region, x: 830, scale: 0.8),
-      SwayingTree(region: region, x: setup.level.worldWidth - 30, scale: 1.1),
+      SwayingTree(region: region, x: width - 30, scale: 1.1),
     ]);
   }
 
@@ -143,6 +157,13 @@ class BattleWorld extends World {
       }
       if (i + 1 < placed.length) {
         maxX = math.min(maxX, (placed[i + 1].x + p.x) / 2 - half - 6);
+      }
+      // Never inside scenery, where no snowball could reach them.
+      if (p.elevation == 0) {
+        for (final o in obstacles) {
+          if (o.x > p.x) maxX = math.min(maxX, o.left - half - 4);
+          if (o.x < p.x) minX = math.max(minX, o.right + half + 4);
+        }
       }
       if (p.elevation > 0) {
         _addObstacle(

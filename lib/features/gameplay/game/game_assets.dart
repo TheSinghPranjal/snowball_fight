@@ -13,6 +13,13 @@ abstract final class GameAssets {
   static String ball(String kind) => 'effects/ball_$kind.webp';
 
   static const cloud = 'environments/cloud.webp';
+  static const soft = 'effects/soft.webp';
+  static const flow = 'effects/flow.webp';
+  static const lantern = 'environments/lantern.webp';
+  static const rocks = [
+    'environments/rock_snow.webp',
+    'environments/rock_moss.webp',
+  ];
   static const dragon = 'effects/dragon.webp';
   static const aurora = 'effects/aurora.webp';
   static const icicle = 'effects/icicle.webp';
@@ -48,6 +55,10 @@ abstract final class GameAssets {
       obstacle(ObstacleType.platform),
     for (final k in ballKinds) ball(k),
     cloud,
+    soft,
+    flow,
+    lantern,
+    ...rocks,
     dragon,
     aurora,
     icicle,

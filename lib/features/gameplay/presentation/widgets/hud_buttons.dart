@@ -14,15 +14,17 @@ class HoldButton extends StatefulWidget {
     super.key,
     required this.size,
     required this.label,
-    required this.icon,
     required this.onChanged,
+    this.icon,
+    this.text,
     this.flip = false,
     this.highlight = false,
   });
 
   final double size;
   final String label;
-  final String icon;
+  final String? icon;
+  final String? text;
   final bool flip;
   final bool highlight;
   final ValueChanged<bool> onChanged;
@@ -51,6 +53,7 @@ class _HoldButtonState extends State<HoldButton> {
   Widget build(BuildContext context) => Semantics(
     button: true,
     label: widget.label,
+    excludeSemantics: true,
     child: Listener(
       behavior: HitTestBehavior.opaque,
       onPointerDown: (_) => _set(true),
@@ -59,6 +62,7 @@ class _HoldButtonState extends State<HoldButton> {
       child: _Face(
         size: widget.size,
         icon: widget.icon,
+        text: widget.text,
         flip: widget.flip,
         color: _down ? Palette.sunshine : Palette.sky,
         pressed: _down,
@@ -233,7 +237,7 @@ class _Face extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) GameIcon(icon!, size: size * (text == null ? iconScale : 0.48), flip: flip),
-                  if (text != null) SketchText(text!, style: AppText.button.copyWith(fontSize: size * (icon == null ? 0.3 : 0.2))),
+                  if (text != null) SketchText(text!, style: AppText.button.copyWith(fontSize: size * (text!.length == 1 ? 0.62 : icon == null ? 0.3 : 0.2))),
                 ],
               ),
             ),

@@ -21,6 +21,8 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(settingsProvider);
     final change = ref.read(settingsProvider.notifier).change;
+    final screen = MediaQuery.sizeOf(context);
+    final upright = screen.height > screen.width;
     return StoryPage(
       title: 'Settings',
       region: 'bay',
@@ -32,13 +34,17 @@ class SettingsScreen extends ConsumerWidget {
           onPressed: () => context.push(Routes.howToPlay),
         ),
       ],
-      child: Row(
+      child: Flex(
+        direction: upright ? Axis.vertical : Axis.horizontal,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 12,
         children: [
-          Expanded(
+          Flexible(
+            flex: upright ? 4 : 1,
+            fit: upright ? FlexFit.loose : FlexFit.tight,
             child: SketchBox(
               child: ListView(
+                shrinkWrap: upright,
                 padding: EdgeInsets.zero,
                 children: [
                   SettingSwitch('Music', s.music, (v) => change((s) => s.copyWith(music: v))),
@@ -71,9 +77,12 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
           ),
-          Expanded(
+          Flexible(
+            flex: upright ? 5 : 1,
+            fit: upright ? FlexFit.loose : FlexFit.tight,
             child: SketchBox(
               child: ListView(
+                shrinkWrap: upright,
                 padding: EdgeInsets.zero,
                 children: [
                   SettingSwitch('Easy throw', s.simpleThrow, (v) => change((s) => s.copyWith(simpleThrow: v)), hint: 'Tap an opponent to throw at them.'),

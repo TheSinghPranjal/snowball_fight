@@ -61,6 +61,9 @@ class HudState {
     this.specialCooldown = 0,
     this.dodgeCooldown = 0,
     this.aiming = false,
+    this.aimPower = 0,
+    this.aimAngle = 0,
+    this.hopDirection = 0,
     this.canThrow = true,
     this.items = const [],
     this.chilled = false,
@@ -77,6 +80,13 @@ class HudState {
   final double specialCooldown;
   final double dodgeCooldown;
   final bool aiming;
+
+  /// Share of the full range, 0..1; only updated while aiming.
+  final double aimPower;
+  final double aimAngle;
+
+  /// Which way low cover can be hopped, or 0.
+  final int hopDirection;
   final bool canThrow;
   final List<HudItem> items;
   final bool chilled;
@@ -95,6 +105,9 @@ class HudState {
       other.specialCooldown == specialCooldown &&
       other.dodgeCooldown == dodgeCooldown &&
       other.aiming == aiming &&
+      other.aimPower == aimPower &&
+      other.aimAngle == aimAngle &&
+      other.hopDirection == hopDirection &&
       other.canThrow == canThrow &&
       listEquals(other.items, items) &&
       other.chilled == chilled &&
@@ -110,6 +123,9 @@ class HudState {
     specialCooldown,
     dodgeCooldown,
     aiming,
+    aimPower,
+    aimAngle,
+    hopDirection,
     canThrow,
     Object.hashAll(items),
     chilled,

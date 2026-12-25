@@ -165,4 +165,26 @@ void main() {
       await t.pumpWidget(const SizedBox());
     }
   });
+
+  testWidgets('aim buttons change the throw on every screen shape', (t) async {
+    for (final (name, size) in [('phone', const Size(844, 390)), ('small', const Size(568, 320)), ('ipad', const Size(1376, 1032)), ('ipad_upright', const Size(1032, 1376))]) {
+      await pumpApp(t, location: Routes.battle('w1_l04'), save: midGameSave(), size: size);
+      final g = await startBattle(t);
+      await t.tap(find.text('AIM'));
+      await play(t, .2);
+      final p = g.battle.player;
+      final power = p.aimPower, angle = p.aimAngle;
+      for (final label in ['More power', 'Higher angle']) {
+        final hold = await t.startGesture(t.getCenter(find.bySemanticsLabel(label)));
+        await play(t, .4);
+        await hold.up();
+      }
+      await play(t, .1);
+      expect(p.aimPower, greaterThan(power + 100));
+      expect(p.aimAngle, greaterThan(angle + 8));
+      await shot(t, 'aim_$name');
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+    }
+  });
 }
